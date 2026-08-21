@@ -1,0 +1,90 @@
+"""Identifiability-aware nulls for subspace comparisons.
+
+Carried from freemanhui/gahn (src/gahn/metrics/connectivity.py, commit lineage
+through 2026-08-21) where these corrections were developed the hard way: raw
+subspace overlap confounds alignment with identifiability, and the uncorrected
+version inflated that project's headline effect roughly twofold.
+
+The core facts this module encodes:
+
+1. When a spectrum is near-flat, the "top-k subspace" is not identifiable --
+   any orthonormal set spanning roughly equal-variance directions is as good as
+   any other -- so a measured overlap reflects the arbitrariness of the
+   decomposition, not alignment. Neural population covariance follows a power
+   law (alpha ~ 1), which sits at or past this limit for k beyond ~2-3
+   (measured on monkey DMFC: sigma_k/sigma_k+1 = 1.04 at k=5, 1.02 at k=10).
+
+2. The honest baseline is therefore empirical, not analytic: compare against
+   randomly oriented subspaces of the same dimension. If the reference subspace
+   is arbitrary, observed and null match and the excess is zero; if it is
+   meaningful, the excess measures genuine alignment.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+IDENTIFIABILITY_GAP = 1.05  # sigma_k/sigma_{k+1} below this: top-k arbitrary
+
+
+def spectral_gap(x: np.ndarray, k: int) -> float:
+    """sigma_k / sigma_{k+1} of a data matrix (rows = variables).
+
+    Near 1 means dimensions k and k+1 are statistically interchangeable, so the
+    top-k subspace is not identifiable and top-k comparisons at this k are
+    comparing arbitrary bases.
+    """
+    s = np.linalg.svd(np.asarray(x, dtype=np.float64), compute_uv=False)
+    s = s[s > 1e-12]
+    if len(s) <= k:
+        return float("inf")
+    return float(s[k - 1] / s[k])
+
+
+def top_subspace(x: np.ndarray, k: int) -> np.ndarray:
+    """Top-k left singular subspace of a (variables x samples) matrix."""
+    u, _, _ = np.linalg.svd(np.asarray(x, dtype=np.float64), full_matrices=False)
+    return u[:, :k]
+
+
+def subspace_overlap(u: np.ndarray, v: np.ndarray) -> float:
+    """Mean squared canonical correlation between two orthonormal bases."""
+    c = np.linalg.svd(u.T @ v, compute_uv=False)
+    return float((c**2).mean())
+
+
+def rotation_null(
+    v: np.ndarray, n: int, k: int, *, n_draws: int = 50, seed: int = 0
+) -> float:
+    """Expected overlap between `v` and a randomly oriented k-dim subspace."""
+    rng = np.random.default_rng(seed)
+    vals = []
+    for _ in range(n_draws):
+        q, _ = np.linalg.qr(rng.standard_normal((n, k)))
+        vals.append(subspace_overlap(q, v))
+    return float(np.mean(vals))
+
+
+def corrected_overlap(
+    reference: np.ndarray, probe: np.ndarray, k: int, *, seed: int = 0
+) -> dict[str, float]:
+    """Overlap of probe's top-k subspace with reference's, against its null.
+
+    Returns the raw overlap, the rotation null, their difference (`excess` --
+    the defensible quantity), and the reference's spectral gap at k so
+    non-identifiable comparisons are flagged rather than silently reported.
+    """
+    n = reference.shape[0]
+    u = top_subspace(reference, k)
+    v = top_subspace(probe, k)
+    obs = subspace_overlap(u, v)
+    null = rotation_null(v, n, k, seed=seed)
+    gap = spectral_gap(reference, k)
+    return {
+        "overlap": obs,
+        "rotation_null": null,
+        "excess": obs - null,
+        "reference_gap": gap,
+        "identifiable": gap >= IDENTIFIABILITY_GAP,
+        "k": float(k),
+    }
