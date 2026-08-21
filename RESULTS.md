@@ -320,10 +320,16 @@ no"; the α narrative was already demoted in §2 and this finishes the job.
 3 probes) and Moniz_2017-05-15 (582 good units).** Raw outputs:
 `results_m1_steinmetz_expansion.txt`, `results_m2_containment_steinmetz_expansion.txt`.
 
-Spectral: 16 further populations (2 pooled + 14 regions ≥ 40 units, incl.
-new regions APN, LGd, LSr, VISa, VPL). At k = 10: **0/16 ≥ 1.05**. At
-k = 20: two isolated flickers that fail at k = 5–10 (spectrum noise). At
-k = 5: 5/16 above, same marginal band as §2. One genuinely new datum:
+Spectral: 18 further populations (2 pooled + 16 regions ≥ 40 units, incl.
+new regions APN, LGd, LSr, VISa, VISpm, VPL). At k = 10: **1/18 ≥ 1.05**
+(Moniz VISpm, 68 units, 1.136 — fails at k = 5 while passing k = 10, drops
+to 1.011–1.021 on all five half-unit seeds and below 1.06 at 50–100 ms:
+a §4-grade small-n flicker, not a survivor). At k = 20: two isolated
+flickers that fail at k = 5–10 (spectrum noise). At k = 5: 5/18 above,
+same marginal band as §2. *(Correction 2026-08-22: this section originally
+read "16 populations, 0/16 at k = 10" — a truncated summary missed two
+Moniz populations including the VISpm flicker; counts fixed against the
+raw file.)* One genuinely new datum:
 **Forssmann pooled (1769 units) has g5 = 1.28** — a population large enough
 to rule out §4-style size inflation, identifiable at k = 5, likely because
 pooling three probes across distant structures creates real coarse
@@ -467,7 +473,7 @@ PO, RSP, TT).** Raw outputs: `results_m1_steinmetz_mice67*.txt`,
 
 Spectral: five marginal excursions at k = 10–20 (1.058–1.087, each failing
 at the neighboring k), none robust-looking; boundary k ≈ 3–5 at seven mice
-and 58 Steinmetz populations. Raw task-in-spont: pooled excess 0.04–0.13,
+and 60 Steinmetz populations (23 + 18 + 19; §11 count corrected). Raw task-in-spont: pooled excess 0.04–0.13,
 VISp 0.29–0.43 — in-band. Z-scored: 0.01–0.06 — the guard-3 collapse
 reproduces in both new mice. The M1/M2 conclusions are stable; further
 Steinmetz sessions are confirmatory-only and deprioritized.
