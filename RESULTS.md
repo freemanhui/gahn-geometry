@@ -119,3 +119,341 @@ an early draft of the measure claimed it grows for low-dimensional probes, and
 the known-answer battery proved that wrong before it shipped. What probe
 low-dimensionality changes is the null's **spread**, which is why the measure
 reports `null_std` and a z-score rather than an excess alone.
+
+## 4. The M1 small-n survivors are consistent with finite-size inflation
+
+**2026-08-21 · Stringer spont sessions, subsample check queued in §2.**
+Script: `scripts/m2_smalln_check.py` (50 draws per size, seeds fixed).
+
+Drawing random subsets of n = 43 and n = 66 neurons (the sizes of the two
+M1 robust survivors, Richards CA3 and Lederberg VISp) from the 9–10k-neuron
+Stringer V1 populations — where the full-population spectrum is *not*
+identifiable beyond k ≈ 3 — produces gap ≥ 1.05:
+
+| | k = 5 | k = 10 |
+|---|---|---|
+| n = 43 | 56–64% of draws (median gap 1.056–1.065) | 20–40% |
+| n = 66 | 30–48% | 24–30% |
+
+So at these population sizes the identifiability flag itself has a
+20–64% false-positive rate against a size-matched null. The M1 survivors'
+robustness across bin widths does not rescue them: rebinnings reuse the
+same units, so a lucky draw stays lucky. **Verdict: "VISp/CA3 identifiable
+to k ≈ 10" is not claimable from M1; the identifiability map must be built
+against a size-matched null, not the raw 1.05 threshold.** This tightens,
+not weakens, the methods contribution — even the diagnostic needs its own
+null — and `IDENTIFIABILITY_GAP` as a bare constant is now known to be
+insufficient below n ≈ 100. §2's gate verdict is unaffected (it never
+rested on the survivors), but its "map upgraded to deliverable" now reads
+"map with size-matched nulls".
+
+## 5. Positive control: HD-ring containment survives correction
+
+**2026-08-21 · Peyrache ADn, DANDI:000056, sub-Mouse32 ses-140820, 65 units,
+9763 s.** Script: `scripts/m2_peyrache_control.py`; raw output
+`results_m2_peyrache.txt`. Premise verified before interpretation: 57% of
+units are HD-tuned (median resultant vector length 0.42) — this is the ring.
+
+Split-half containment (reference = one half's top-k subspace, probe = the
+other half, 100 ms bins), both directions:
+
+| k | captured | rotation null (k/n) | excess | z |
+|---:|---:|---:|---:|---:|
+| 2 | 0.55–0.57 | 0.028 | 0.52–0.54 | 40 |
+| 5 | 0.69–0.70 | 0.080 | 0.61–0.62 | 23–25 |
+| 10 | 0.80–0.82 | 0.157 | 0.64–0.66 | 20 |
+| 20 | 0.84–0.89 | 0.305 | 0.53–0.59 | 13–15 |
+
+This is what genuine containment looks like after correction: captured
+variance far above the k/n floor at every k, z an order of magnitude beyond
+anything a rotation null produces. Contrast is the point — the measure is
+not structurally incapable of large excesses, so small excesses elsewhere
+will be informative. Two caveats recorded: (1) this NWB conversion carries
+no sleep epochs, so this is a split-half control (tests the measure), not
+the wake-vs-sleep biology; other sessions/conversions may allow the latter.
+(2) n = 65 is inside §4's small-n inflation zone and the identifiability
+flag duly flickers (k = 3: NO one direction, yes the other) — the
+conclusion here rides on z ≈ 13–41, not on the flag.
+
+## 6. Steinmetz task-in-spont: significant, but far from containment
+
+**2026-08-21 · Same three Steinmetz sessions; reference = counts inside
+`spontaneous.intervals`, probe = counts inside `trials.intervals`, 20 ms
+bins, pooled non-root good units + VISp where ≥ 40 units.** Script:
+`scripts/m2_containment_steinmetz.py`; raw `results_m2_containment_steinmetz.txt`.
+
+| population (n) | k=5 captured / null / excess | k=20 captured / null / excess | z range |
+|---|---|---|---|
+| Cori pooled (716) | 0.09 / 0.007 / 0.087 | 0.24 / 0.028 / 0.210 | 218–411 |
+| Lederberg pooled (598) | 0.07 / 0.008 / 0.062 | 0.18 / 0.034 / 0.151 | 168–222 |
+| Richards pooled (979) | 0.05 / 0.005 / 0.041 | 0.17 / 0.021 / 0.152 | 121–368 |
+| Cori VISp (178) | 0.24 / 0.028 / 0.217 | 0.53 / 0.113 / 0.414 | 77–91 |
+| Lederberg VISp (66) | 0.34 / 0.076 / 0.263 | 0.59 / 0.302 / 0.291 | 15–29 |
+
+Three readings, in order of confidence:
+
+1. **Task activity is not orthogonal to the spontaneous subspace.** Excess
+   is positive everywhere with z ≫ 0; a strict Stringer-style orthogonality
+   account would predict captured ≈ null. It does not hold here.
+2. **But it is nowhere near contained.** The §5 positive control put genuine
+   containment at excess ≈ 0.52–0.66; pooled populations reach 0.03–0.21.
+   Task activity mostly lives outside the spontaneous top-k span at every k
+   published analyses use.
+3. **Raw capture is exactly as misleading as the programme predicted.** A
+   published-style report would say "53–59% of task variance lies in the
+   top-20 spontaneous PCs of VISp"; 11–30 points of that is the k/n floor,
+   and the reference gap is < 1.05 at almost every (population, k) — the
+   basis being "captured against" is arbitrary there, so the raw number is
+   not a statement about a recoverable subspace at all.
+
+**Caveats:** VISp numbers inherit the §4 small-n inflation problem (66 and
+178 units); the excess-vs-z distinction matters — z is huge because
+null_std shrinks with n, so z ranks evidence, excess ranks effect size.
+Preprocessing multiverse (bin width, epoching, deconvolution choices) not
+yet run on this analysis — single-pipeline numbers, rule 5 debt.
+
+## 7. Stringer V1 evoked-in-spont: near-orthogonality survives correction
+
+**2026-08-21 · Stringer stim/spont paired session
+stimspont_M170717_MP033_2017-08-25 (11 591 neurons; 7 104 spont frames as
+reference; probes = 3 168 trial-evoked responses `stim.resp`, and the raw
+9 420 stimulus-period frames).** Script: `scripts/m2_containment_stringer.py`;
+raw `results_m2_containment_stringer.txt`.
+
+| probe | k=5 captured / excess | k=20 captured / excess | z |
+|---|---|---|---|
+| evoked (resp) | 0.030 / 0.030 | 0.075 / 0.073 | ~1200–2400 |
+| stim frames | 0.026 / 0.025 | 0.065 / 0.064 | ~1200–2400 |
+
+With ~11.6k neurons the k/n floor is negligible (0.02–0.2%), so raw capture
+and excess coincide: **92–99% of evoked variance lies outside the
+spontaneous top-k subspace at every k measured.** The excess is
+overwhelmingly significant (null_std shrinks with n, so z explodes) yet
+tiny as an effect — the mirror image of a containment claim.
+
+**The emerging M2 gradient** (excess at k = 5–20, all after identical
+correction): HD ring 0.52–0.66 ≫ Steinmetz task-in-spont pooled 0.04–0.21 >
+Stringer V1 evoked-in-spont 0.03–0.07. On corrected measures the tension
+datasets do not disagree about a shared quantity — they sit at genuinely
+different points on a containment axis. Provisional M3 reading: Stringer
+2019's orthogonality was never riding identifiability (huge n keeps the
+floor tiny); containment-style claims with tens of units and k = 10–20 are
+the ones the k/n floor and non-identifiable references can inflate.
+
+**Caveats:** one session, one pipeline (rule 5 debt: no deconvolution/
+z-scoring/pooling multiverse yet); spont reference not identifiable past
+k ≈ 5 here, so per-k numbers past that compare against an arbitrary basis —
+the z-vs-null statement survives (rotation null is basis-free), the exact
+captured fractions do not.
+
+## 8. hc-11 maze-in-sleep: hippocampal containment survives correction
+
+**2026-08-21 · Grosmark & Buzsáki hc-11, DANDI:000044, sub-Buddy
+ses-06272013, 68 units.** Reference = Non-REM counts within PRE (5953 s) or
+POST (2012 s) epoch; probe = maze-run counts (2328 s); 100 ms bins. Script:
+`scripts/m2_containment_hc11.py`; raw `results_m2_hc11.txt`.
+
+| reference | k=5 captured / excess | k=20 captured / excess | z |
+|---|---|---|---|
+| PRE NREM | 0.51 / 0.43 | 0.90 / 0.61 | 26–50 |
+| POST NREM | 0.48 / 0.40 | 0.84 / 0.54 | 23–41 |
+
+Maze activity genuinely lives in the sleep subspace: excess 0.32–0.61 is in
+the same range as the §5 HD-ring positive control (0.52–0.66), an order of
+magnitude above Steinmetz task-in-spont (pooled 0.03–0.21) and Stringer V1
+evoked-in-spont (0.03–0.07). Two further readings: (1) **PRE ≈ POST** — the
+containment is not (mostly) experience-written; the sleep subspace that
+contains maze activity exists before the maze, Berkes/Luczak-flavored
+preexisting structure rather than replay-specific. (2) The **M2 gradient is
+now area-shaped**: hippocampus contains, V1 at scale does not, mixed
+Neuropixels populations sit in between. Provisionally, the published
+disagreement tracks brain area and population scale, not merely measurement
+— but the k = 10–20 *raw capture* numbers remain inflated everywhere the
+reference gap is < 1.05 (here: k ≥ 10 mostly), so the published magnitudes
+still need correction even where the qualitative claim survives.
+
+**Caveats:** one session, 68 units (§4 small-n zone — though excess here is
+too large to be flag artifact), single pipeline (rule 5 debt), no
+cell-type split yet (pyramidal vs interneuron), REM not analyzed.
+
+## 9. Multiverse, first axis: bin width moves magnitudes, not conclusions
+
+**2026-08-21 · Steinmetz task-in-spont at 10/20/50/100 ms.** Raw outputs:
+`results_m2_containment_steinmetz_bin*.txt` (20 ms in the §6 file).
+
+Excess rises monotonically with bin width in every population (coarser bins
+weight slow shared fluctuations): e.g. Cori pooled k = 20 excess 0.18 →
+0.21 → 0.28 → 0.33 across 10 → 100 ms; Lederberg VISp k = 20 is flattest
+(0.29 → 0.33). Orderings are bin-stable — pooled ≪ VISp at every width, z
+never dips below ~10. Two consequences for the synthesis:
+
+1. **Cross-dataset comparisons must be bin-matched.** §8's gradient quoted
+   hc-11 and the HD ring at 100 ms against Steinmetz at 20 ms. At matched
+   100 ms: HD ring 0.53–0.66, hc-11 0.54–0.61, Cori VISp 0.31–0.49,
+   Steinmetz pooled 0.06–0.33, Stringer V1 (≈330 ms frames) 0.03–0.07.
+   The hippocampus-vs-pooled-neocortex gap survives matching; **VISp alone
+   at coarse bins is genuinely intermediate**, not clearly on the "no
+   containment" side — §8's "V1 does not contain" is a statement about the
+   10k-neuron two-photon scale, and softens for 66–178-unit ephys VISp.
+2. Bin width is a real factor (rule 1: it moves the measure), so the paper
+   must report containment as a function of bin width, not at one choice.
+
+## 10. Method notes: size-matched flag null shipped; a framing correction
+
+**2026-08-21.** `gap_size_null()` added to `metrics/nulls.py` (battery: 13
+tests passing) — the §4 finding promoted from script-level observation to
+shipped measure: compare a small population's gap to the size-matched q95,
+not to the bare 1.05 constant.
+
+Writing its known-answer test corrected our own framing: a **pure** α = 1
+power law has an *analytic* gap of ((k+1)/k)^(α/2) = 1.095 at k = 5 —
+above the flag. The measured non-identifiability at k = 5 (gaps 1.01–1.04,
+§1–§2) therefore comes from real spectra being **locally flatter than their
+fitted power law**, not from the power law itself. §1's "power law near
+α ≈ 1 makes the answer no past k ≈ 2–3" should read "measured spectra are
+locally smoother than their global power-law fit, which makes the answer
+no"; the α narrative was already demoted in §2 and this finishes the job.
+
+## 11. Expansion to mice 4–5: both M1 and M2 patterns hold
+
+**2026-08-21 · Steinmetz sessions Forssmann_2017-11-01 (1769 good units,
+3 probes) and Moniz_2017-05-15 (582 good units).** Raw outputs:
+`results_m1_steinmetz_expansion.txt`, `results_m2_containment_steinmetz_expansion.txt`.
+
+Spectral: 16 further populations (2 pooled + 14 regions ≥ 40 units, incl.
+new regions APN, LGd, LSr, VISa, VPL). At k = 10: **0/16 ≥ 1.05**. At
+k = 20: two isolated flickers that fail at k = 5–10 (spectrum noise). At
+k = 5: 5/16 above, same marginal band as §2. One genuinely new datum:
+**Forssmann pooled (1769 units) has g5 = 1.28** — a population large enough
+to rule out §4-style size inflation, identifiable at k = 5, likely because
+pooling three probes across distant structures creates real coarse
+cluster structure. The identifiability boundary stays at k ≈ 3–5; the M1
+verdict is unchanged at five mice.
+
+Containment (task-in-spont, 20 ms): Forssmann pooled excess 0.06–0.11,
+Moniz pooled 0.14–0.30 — inside the §6/§9 neocortical band, an order below
+the hippocampal/HD systems. Five mice, same picture.
+
+## 12. The multiverse's second axis lands hard: containment is metric-dependent
+
+**2026-08-21 · All containment testbeds re-run with per-unit z-scoring by
+reference-period std (hard, and "soft" with std floored at its median to
+protect near-silent units).** Raw outputs: `results_m2_*zscore*.txt`.
+
+| system | raw excess (§5–§9) | z-scored excess (soft) |
+|---|---|---|
+| HD ring split-half | 0.52–0.66 | **−0.01–0.12** |
+| hc-11 maze-in-NREM | 0.32–0.61 | 0.04–0.19 (z 2–11) |
+| Steinmetz pooled | 0.04–0.33 | 0.00–0.05 (hard; z 0.1–96) |
+| Steinmetz VISp | 0.18–0.49 | ≈ 0 (z −1.1 to 3.0, hard) |
+
+Soft vs hard barely differs, so the collapse is not a noise-amplification
+artifact. The reading we defend: **containment in a top-k covariance
+subspace is not invariant to per-unit rescaling, and the raw-count version
+is dominated by stable firing-rate structure** — high-rate units anchor the
+spontaneous top-k directions and also carry the task/probe variance, so
+"containment" largely restates rate stability. Equalize scale and the
+shared-geometry claim mostly evaporates everywhere, including the positive
+control at k ≤ 10 (its structure partially re-emerges at k = 20 under hard
+z-scoring: excess 0.34–0.43, z 10–12 — correlation-space ring structure is
+spread over more dimensions).
+
+Consequences, in order:
+1. The §8/§9 "area gradient" is a **raw-metric statement**. It survives as
+   "hippocampal rate-and-correlation structure is far more stable across
+   states than neocortical", not as metric-free subspace containment.
+2. The published question is under-specified without a declared metric;
+   sides of the literature differ in preprocessing (rate-normalization
+   practices), which plausibly explains part of the disagreement — a
+   testable claim for M3 (map each paper's pipeline onto this axis).
+3. Stringer-style near-orthogonality is the robust corner: already ≈ 0 in
+   the raw metric, it cannot be un-collapsed by rescaling.
+4. §5's "this is what genuine containment looks like" needs a caveat: it is
+   what genuine containment looks like **in the rate-weighted metric**.
+
+Not yet done: Stringer pair z-scored (its excess is already ≈ 0), REM and
+cell-type splits, and the decode-level check (ring decodability across
+halves survives any diagonal rescaling — the structure is real; it is the
+top-k-subspace formalization that is metric-bound).
+
+## 13. The decode check did not rescue the ring claim (withdrawal-grade note)
+
+**2026-08-22 · Peyrache sub-Mouse32 ses-140820, linear cos/sin decoder,
+100 ms bins.** Script: `scripts/m2_ring_decode.py` + inline diagnostics;
+raw `results_m2_ring_decode.txt`.
+
+§12 closed by asserting the ring structure is "real, metric-free, decodable
+across halves". Measured: **within-half** HD decoding works (median abs
+error 11–27°), but **cross-half** generalization is near chance (49–62° vs
+shuffle 65–78°), and restricting to moving bins does not fix it. Diagnosis
+so far: heavily skewed HD occupancy (resultant 0.77 in half 1), ~half the
+session immobile, and the split likely straddles wake/sleep blocks in which
+tracked HD decouples from the internal ring. Cannot currently distinguish
+"session structure artifact" from genuine cross-half instability of the
+rate-to-HD mapping.
+
+Two consequences recorded:
+1. **§12's closing sentence is downgraded from claim to hypothesis.** The
+   metric-bound-formalization story stands on the §12 measurements alone;
+   the "but decoding survives" support is not yet earned. Follow-up: a
+   session with explicit wake epoch labels (other DANDI:000056 sessions),
+   decode within wake only.
+2. **§5 inherits a caveat.** The positive control's split-half containment
+   used these same halves; if the fine HD mapping does not generalize
+   across them, the large raw-metric excess in §5 was carried by stable
+   rate/coactivation structure rather than by a stable ring embedding —
+   fully consistent with §12's collapse under z-scoring. The "what genuine
+   containment looks like" benchmark is therefore itself a rate-weighted
+   benchmark, which sharpens rather than contradicts the §12 conclusion.
+
+## 14. Positive control restored — and the metric story sharpened
+
+**2026-08-22 · Peyrache ses-140820, restricted to the contiguous foraging
+block (4800–7200 s, identified from smoothed LED speed; the session
+alternates quiescent and active blocks and the §5/§13 halves mixed them).**
+Inline analysis on `scripts/m2_ring_decode.py` machinery.
+
+Within-wake, split-half (1200 s each):
+
+- **Decoding generalizes**: cross-half median error 15.6–19.1° vs chance
+  69–81°. §13's near-chance result was session structure, as hypothesized —
+  the ring is real and temporally stable in wake. §13 stays recorded; its
+  hypothesis is now confirmed and its downgrade of §12's closing sentence
+  is reversed for wake data specifically.
+- **Containment survives the metric change when the state is homogeneous**:
+  raw excess 0.54–0.76; z-scored-soft excess 0.16–0.46 (z 24–41) — reduced
+  but decisively nonzero, unlike every state-mixing comparison, which
+  collapsed (§12).
+
+The sharpened conclusion: **the z-scoring axis does not kill containment
+per se — it kills rate-anchored pseudo-containment from state mixing.**
+When reference and probe share a behavioral state and a genuine low-D
+structure, excess survives per-unit rescaling; when the raw-metric excess
+was carried by stable firing-rate hierarchy across states (full-session HD
+split §5, maze-vs-sleep hc-11 §8, task-vs-spont Steinmetz §6), it
+evaporates. The corrected recipe therefore has three guards: rotation null
+(chance floor), identifiability flag with size-matched null (basis
+recoverability), and **metric-robustness check (raw vs z-scored excess)** —
+the third being the discriminator between shared geometry and shared rate
+hierarchy. hc-11's small surviving z-scored excess (0.04–0.19, §12) now
+reads as: mostly rate hierarchy, a residue of possibly-real shared
+structure; the wake-only version of that analysis (maze vs awake-rest) is
+the natural follow-up.
+
+## 15. hc-11 under all guards: rate hierarchy with a small residue
+
+**2026-08-22 · Maze vs Awake-state rest (states table ∩ PRE/POST epochs),
+same pipeline as §8/§12.** Raw output `results_m2_hc11_awake.txt`.
+
+Awake-vs-awake removes the sleep/wake state confound, yet the picture
+matches §12, not §14: raw excess 0.30–0.61, z-scored-soft excess only
+0.02–0.10 (z 1.8–11.9, mostly significant). Contrast the HD ring's
+within-state split (§14: z-scored 0.16–0.46). Home-cage rest vs maze
+running still differ in behavioral state, so this is not a §14-grade
+homogeneous split — but as the best state-matching this session allows,
+the verdict for hippocampal maze-in-rest containment after all three
+guards: **predominantly firing-rate hierarchy, with a small,
+statistically solid residue of shared structure (excess ≈ 0.02–0.10).**
+For the synthesis: Berkes/Luczak-style rate-weighted claims would read
+this session as strong containment (raw 0.3–0.6); the metric-robust
+shared-geometry content is an order of magnitude smaller.

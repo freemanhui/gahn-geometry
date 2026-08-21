@@ -41,6 +41,32 @@ def spectral_gap(x: np.ndarray, k: int) -> float:
     return float(s[k - 1] / s[k])
 
 
+def gap_size_null(
+    x: np.ndarray, n_sub: int, k: int, *, n_draws: int = 50, seed: int = 0
+) -> dict[str, float]:
+    """Finite-size null for the identifiability flag.
+
+    Distribution of spectral_gap(k) over random n_sub-row subsets of a larger
+    population x. Below n ~ 100 the bare IDENTIFIABILITY_GAP threshold fires
+    on smooth spectra (20-64% of 43-66-unit draws from non-identifiable
+    Stringer V1 populations cross it; RESULTS.md section 4), so a small
+    population's gap is evidence of structure only if it beats size-matched
+    draws from a comparable smooth-spectrum population: compare the observed
+    gap to `q95`, not to the constant.
+    """
+    rng = np.random.default_rng(seed)
+    gaps = []
+    for _ in range(n_draws):
+        idx = rng.choice(x.shape[0], size=n_sub, replace=False)
+        gaps.append(spectral_gap(x[idx], k))
+    g = np.asarray(gaps)
+    return {
+        "median": float(np.median(g)),
+        "q95": float(np.quantile(g, 0.95)),
+        "frac_flagged": float((g >= IDENTIFIABILITY_GAP).mean()),
+    }
+
+
 def top_subspace(x: np.ndarray, k: int) -> np.ndarray:
     """Top-k left singular subspace of a (variables x samples) matrix."""
     u, _, _ = np.linalg.svd(np.asarray(x, dtype=np.float64), full_matrices=False)

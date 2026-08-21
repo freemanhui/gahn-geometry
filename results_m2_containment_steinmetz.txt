@@ -1,0 +1,40 @@
+
+Cori_2016-12-14 pooled(non-root): task in spont: reference (716, 11682), probe (716, 42641)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.0475     0.0028   0.0447   218.1   1.0949  yes
+   3    0.0635     0.0042   0.0593   236.9   1.0444  NO
+   5    0.0943     0.0071   0.0872   269.6   1.0490  NO
+  10    0.1646     0.0138   0.1508   411.0   1.0432  NO
+  20    0.2380     0.0277   0.2103   317.7   1.0139  NO
+
+Cori_2016-12-14 VISp: task in spont: reference (178, 11682), probe (178, 42641)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.1311     0.0109   0.1203    76.7   1.0465  NO
+   3    0.1909     0.0166   0.1742    79.7   1.1122  yes
+   5    0.2449     0.0278   0.2171    87.7   1.0369  NO
+  10    0.3366     0.0564   0.2802    78.4   1.0211  NO
+  20    0.5267     0.1131   0.4136    91.3   1.0109  NO
+
+Lederberg_2017-12-05 pooled(non-root): task in spont: reference (598, 46478), probe (598, 66792)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.0364     0.0033   0.0330   168.5   1.0511  yes
+   3    0.0453     0.0049   0.0404   179.7   1.0978  yes
+   5    0.0699     0.0084   0.0616   190.2   1.0373  NO
+  10    0.1133     0.0167   0.0966   199.9   1.0227  NO
+  20    0.1847     0.0335   0.1512   221.5   1.0101  NO
+
+Lederberg_2017-12-05 VISp: task in spont: reference (66, 46478), probe (66, 66792)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.1972     0.0295   0.1677    24.2   1.3149  yes
+   3    0.3037     0.0444   0.2593    29.3   1.0622  yes
+   5    0.3396     0.0764   0.2632    22.7   1.1857  yes
+  10    0.5093     0.1516   0.3576    24.0   1.1556  yes
+  20    0.5934     0.3025   0.2909    15.1   1.0277  NO
+
+Richards_2017-10-30 pooled(non-root): task in spont: reference (979, 50179), probe (979, 41001)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.0188     0.0020   0.0167   164.8   1.0270  NO
+   3    0.0251     0.0031   0.0221   121.3   1.0587  yes
+   5    0.0458     0.0051   0.0407   193.6   1.0415  NO
+  10    0.1009     0.0102   0.0908   358.5   1.0066  NO
+  20    0.1729     0.0205   0.1524   367.9   1.0019  NO

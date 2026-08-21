@@ -31,7 +31,24 @@ Per dataset: α fit, gap table, robustness over bin width and unit subsampling.
 Also required at M1: the factor check — identifiability must actually vary
 across something (k, area, condition), or there is nothing to correct for.
 
-## M2 — Corrected containment on the tension datasets
+## M2 — Corrected containment on the tension datasets — first pass done (2026-08-21)
+
+Measured (RESULTS.md §4–§9): Stringer stim/spont pair (near-orthogonality
+survives, excess 0.03–0.07), Steinmetz task-in-spont ×3 sessions ×4 bin
+widths (significant but small, pooled excess 0.04–0.33), hc-11 maze-in-NREM
+(containment survives, excess 0.32–0.61, PRE ≈ POST), Peyrache HD ring as
+positive control (excess 0.52–0.66), small-n false-positive rate of the
+identifiability flag (20–64% below n ≈ 100). Mice 4–5 confirm both
+patterns (§11); size-matched null shipped as `gap_size_null` (§10).
+**The metric axis resolved into the third guard (§12–§15): z-scoring
+kills state-mixing rate-anchored containment (incl. hc-11 even
+awake-matched: → 0.02–0.10) but within-state ring containment survives
+(0.16–0.46, §14), with decode-level ground truth (§13–§14). Recipe is now
+three guards: rotation null, size-matched flag null, metric-robustness.**
+Outstanding: deconvolution/epoching axes, mapping each published pipeline
+onto the metric axis, more hc-11/Stringer/Peyrache sessions, Avitan
+decision. M3 synthesis note updated to the three-guard structure;
+paper/main.md skeleton tracks it.
 
 Spontaneous-vs-evoked containment with `metrics/containment.py` (excess + z,
 never raw capture) on: Stringer spont/natural-images pair, Peyrache th-1

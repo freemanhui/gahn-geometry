@@ -1,0 +1,2 @@
+first->second: median abs error 61.9 deg (shuffle chance 65.3 deg)
+second->first: median abs error 51.6 deg (shuffle chance 73.1 deg)

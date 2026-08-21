@@ -12,6 +12,7 @@ from geometry.metrics.containment import containment, variance_captured
 from geometry.metrics.nulls import (
     IDENTIFIABILITY_GAP,
     corrected_overlap,
+    gap_size_null,
     rotation_null,
     spectral_gap,
     subspace_overlap,
@@ -60,6 +61,42 @@ def test_gap_matches_power_law_analytics():
     for k in (5, 10):
         expected = ((k + 1) / k) ** (a / 2)
         assert spectral_gap(x, k) == pytest.approx(expected, rel=0.05)
+
+
+def smooth_power_law(n=300, n_samples=2000, a=1.0, seed=0):
+    """Smooth (non-identifiable) spectrum sigma_i ~ i^(-a/2): no true gap."""
+    rng = RNG(seed)
+    s = np.arange(1, n + 1, dtype=float) ** (-a / 2)
+    u, _ = np.linalg.qr(rng.standard_normal((n, n)))
+    return u @ np.diag(s) @ rng.standard_normal((n, n_samples)) / np.sqrt(n_samples)
+
+
+def test_gap_size_null_shows_small_n_inflation():
+    """Small subsets of a smooth-spectrum population inflate the gap: the bare
+    threshold fires at a nonzero rate and the size-matched q95 exceeds it.
+    Synthetic version of the RESULTS.md section-4 measurement. Note a=0.8,
+    k=10: a pure a=1 power law has an ANALYTIC gap of 1.095 at k=5 -- above
+    the flag -- so the flat-premise regime needs shallower slope or larger k
+    (real spectra sit below the pure power-law gap; the analytic test above
+    encodes that ratio)."""
+    x = smooth_power_law(a=0.8)
+    full = spectral_gap(x, 10)
+    null = gap_size_null(x, 50, 10, n_draws=30)
+    assert full < IDENTIFIABILITY_GAP, "premise: full population is flat at k=10"
+    assert null["median"] > full, "small-n draws should inflate the gap"
+    assert null["q95"] > IDENTIFIABILITY_GAP, (
+        "the bare constant must be beatable by size alone"
+    )
+
+
+def test_gap_size_null_does_not_drown_planted_structure():
+    """Genuine k=3 structure in a small subset still beats the size-matched
+    null of a smooth population: the corrected flag keeps its power."""
+    planted_x, _ = planted(n=300, k=3, n_samples=2000, seed=20)
+    null = gap_size_null(smooth_power_law(seed=21), 50, 3, n_draws=30)
+    rng = RNG(22)
+    sub = planted_x[rng.choice(300, size=50, replace=False)]
+    assert spectral_gap(sub, 3) > null["q95"] * 1.2
 
 
 # --- overlap and its null ---------------------------------------------------

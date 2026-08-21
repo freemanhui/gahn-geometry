@@ -1,0 +1,20 @@
+
+maze in Awake(PREEpoch), ref 40674 bins (36 intervals)
+  [raw] k= 2: captured 0.363 excess 0.335 z 52.4
+  [raw] k= 5: captured 0.528 excess 0.453 z 29.7
+  [raw] k=10: captured 0.756 excess 0.611 z 31.5
+  [raw] k=20: captured 0.899 excess 0.608 z 26.0
+  [zsoft] k= 2: captured 0.073 excess 0.044 z 11.9
+  [zsoft] k= 5: captured 0.110 excess 0.036 z 4.5
+  [zsoft] k=10: captured 0.177 excess 0.029 z 3.4
+  [zsoft] k=20: captured 0.313 excess 0.021 z 1.8
+
+maze in Awake(POSTEpoch), ref 56587 bins (33 intervals)
+  [raw] k= 2: captured 0.331 excess 0.304 z 47.5
+  [raw] k= 5: captured 0.486 excess 0.411 z 26.9
+  [raw] k=10: captured 0.708 excess 0.564 z 29.1
+  [raw] k=20: captured 0.905 excess 0.614 z 26.2
+  [zsoft] k= 2: captured 0.070 excess 0.042 z 10.3
+  [zsoft] k= 5: captured 0.112 excess 0.038 z 4.0
+  [zsoft] k=10: captured 0.196 excess 0.049 z 5.3
+  [zsoft] k=20: captured 0.388 excess 0.096 z 9.0

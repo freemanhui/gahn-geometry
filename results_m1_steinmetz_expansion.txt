@@ -1,0 +1,328 @@
+
+=== Forssmann_2017-11-01: 1769 good units ===
+
+Forssmann_2017-11-01 pooled(non-root): 1769 units, 155740 bins, alpha = 0.61
+   k      gap  identifiable?
+   2   1.1496  yes
+   3   1.0250  NO
+   5   1.2840  yes
+  10   1.0271  NO
+  20   1.0212  NO
+  robustness [pooled]
+    bin= 10ms  alpha=0.53  g3=1.060 g5=1.139 g10=1.041
+    bin= 20ms  alpha=0.61  g3=1.025 g5=1.284 g10=1.027
+    bin= 50ms  alpha=0.74  g3=1.085 g5=1.207 g10=1.025
+    bin=100ms  alpha=0.84  g3=1.185 g5=1.085 g10=1.033
+    half-units seed=0  alpha=0.56  g3=1.126 g5=1.003 g10=1.016
+    half-units seed=1  alpha=0.58  g3=1.141 g5=1.051 g10=1.017
+    half-units seed=2  alpha=0.57  g3=1.225 g5=1.011 g10=1.028
+    half-units seed=3  alpha=0.63  g3=1.076 g5=1.038 g10=1.036
+    half-units seed=4  alpha=0.55  g3=1.151 g5=1.070 g10=1.021
+
+Forssmann_2017-11-01 ACA: 304 units, 155440 bins, alpha = 0.38
+   k      gap  identifiable?
+   2   1.0128  NO
+   3   1.0761  yes
+   5   1.0220  NO
+  10   1.0115  NO
+  20   1.0072  NO
+  robustness [ACA]
+    bin= 10ms  alpha=0.34  g3=1.069 g5=1.018 g10=1.008
+    bin= 20ms  alpha=0.38  g3=1.076 g5=1.022 g10=1.011
+    bin= 50ms  alpha=0.48  g3=1.139 g5=1.050 g10=1.015
+    bin=100ms  alpha=0.59  g3=1.178 g5=1.055 g10=1.037
+    half-units seed=0  alpha=0.52  g3=1.055 g5=1.005 g10=1.010
+    half-units seed=1  alpha=0.53  g3=1.015 g5=1.006 g10=1.022
+    half-units seed=2  alpha=0.47  g3=1.056 g5=1.029 g10=1.020
+    half-units seed=3  alpha=0.57  g3=1.013 g5=1.016 g10=1.025
+    half-units seed=4  alpha=0.49  g3=1.037 g5=1.076 g10=1.038
+
+Forssmann_2017-11-01 CA1: 98 units, 155589 bins, alpha = 1.17
+   k      gap  identifiable?
+   2   1.7966  yes
+   3   1.2135  yes
+   5   1.0258  NO
+  10   1.0108  NO
+  20   1.0086  NO
+  robustness [CA1]
+    bin= 10ms  alpha=1.15  g3=1.136 g5=1.015 g10=1.034
+    bin= 20ms  alpha=1.17  g3=1.213 g5=1.026 g10=1.011
+    bin= 50ms  alpha=1.23  g3=1.334 g5=1.034 g10=1.010
+    bin=100ms  alpha=1.28  g3=1.348 g5=1.052 g10=1.029
+    half-units seed=0  alpha=1.18  g3=1.028 g5=1.022 g10=1.053
+    half-units seed=1  alpha=0.96  g3=1.072 g5=1.043 g10=1.003
+    half-units seed=2  alpha=1.23  g3=1.105 g5=1.009 g10=1.094
+    half-units seed=3  alpha=1.20  g3=1.125 g5=1.018 g10=1.010
+    half-units seed=4  alpha=1.11  g3=1.135 g5=1.021 g10=1.029
+
+Forssmann_2017-11-01 DG: 144 units, 155740 bins, alpha = 0.84
+   k      gap  identifiable?
+   2   1.1519  yes
+   3   1.2238  yes
+   5   1.0163  NO
+  10   1.0328  NO
+  20   1.0067  NO
+  robustness [DG]
+    bin= 10ms  alpha=0.85  g3=1.099 g5=1.024 g10=1.017
+    bin= 20ms  alpha=0.84  g3=1.224 g5=1.016 g10=1.033
+    bin= 50ms  alpha=0.87  g3=1.155 g5=1.078 g10=1.004
+    bin=100ms  alpha=0.92  g3=1.202 g5=1.025 g10=1.019
+    half-units seed=0  alpha=1.21  g3=1.099 g5=1.020 g10=1.059
+    half-units seed=1  alpha=1.27  g3=1.027 g5=1.041 g10=1.142
+    half-units seed=2  alpha=1.43  g3=1.077 g5=1.059 g10=1.070
+    half-units seed=3  alpha=1.11  g3=1.031 g5=1.147 g10=1.026
+    half-units seed=4  alpha=1.12  g3=1.057 g5=1.037 g10=1.023
+
+Forssmann_2017-11-01 LGd: 140 units, 155739 bins, alpha = 0.55
+   k      gap  identifiable?
+   2   1.1261  yes
+   3   1.0230  NO
+   5   1.1159  yes
+  10   1.0131  NO
+  20   1.0165  NO
+  robustness [LGd]
+    bin= 10ms  alpha=0.52  g3=1.042 g5=1.058 g10=1.016
+    bin= 20ms  alpha=0.55  g3=1.023 g5=1.116 g10=1.013
+    bin= 50ms  alpha=0.62  g3=1.044 g5=1.075 g10=1.033
+    bin=100ms  alpha=0.70  g3=1.112 g5=1.028 g10=1.039
+    half-units seed=0  alpha=0.94  g3=1.066 g5=1.043 g10=1.009
+    half-units seed=1  alpha=0.86  g3=1.009 g5=1.069 g10=1.008
+    half-units seed=2  alpha=0.95  g3=1.017 g5=1.048 g10=1.020
+    half-units seed=3  alpha=0.94  g3=1.080 g5=1.023 g10=1.034
+    half-units seed=4  alpha=0.90  g3=1.021 g5=1.020 g10=1.033
+
+Forssmann_2017-11-01 LSr: 435 units, 155440 bins, alpha = 0.49
+   k      gap  identifiable?
+   2   1.0785  yes
+   3   1.0425  NO
+   5   1.0411  NO
+  10   1.0059  NO
+  20   1.0092  NO
+  robustness [LSr]
+    bin= 10ms  alpha=0.43  g3=1.048 g5=1.031 g10=1.013
+    bin= 20ms  alpha=0.49  g3=1.042 g5=1.041 g10=1.006
+    bin= 50ms  alpha=0.61  g3=1.081 g5=1.111 g10=1.013
+    bin=100ms  alpha=0.72  g3=1.242 g5=1.139 g10=1.056
+    half-units seed=0  alpha=0.48  g3=1.033 g5=1.015 g10=1.015
+    half-units seed=1  alpha=0.47  g3=1.022 g5=1.028 g10=1.028
+    half-units seed=2  alpha=0.56  g3=1.045 g5=1.024 g10=1.012
+    half-units seed=3  alpha=0.51  g3=1.036 g5=1.004 g10=1.019
+    half-units seed=4  alpha=0.49  g3=1.030 g5=1.025 g10=1.013
+
+Forssmann_2017-11-01 MOs: 92 units, 155439 bins, alpha = 1.06
+   k      gap  identifiable?
+   2   1.0168  NO
+   3   1.0520  yes
+   5   1.0341  NO
+  10   1.0110  NO
+  20   1.0932  yes
+  robustness [MOs]
+    bin= 10ms  alpha=1.06  g3=1.024 g5=1.010 g10=1.019
+    bin= 20ms  alpha=1.06  g3=1.052 g5=1.034 g10=1.011
+    bin= 50ms  alpha=1.07  g3=1.057 g5=1.051 g10=1.009
+    bin=100ms  alpha=1.12  g3=1.061 g5=1.038 g10=1.034
+    half-units seed=0  alpha=1.20  g3=1.042 g5=1.098 g10=1.148
+    half-units seed=1  alpha=1.04  g3=1.201 g5=1.015 g10=1.004
+    half-units seed=2  alpha=1.02  g3=1.041 g5=1.044 g10=1.025
+    half-units seed=3  alpha=1.17  g3=1.010 g5=1.054 g10=1.031
+    half-units seed=4  alpha=1.07  g3=1.031 g5=1.189 g10=1.016
+
+Forssmann_2017-11-01 SUB: 108 units, 155739 bins, alpha = 1.06
+   k      gap  identifiable?
+   2   1.0288  NO
+   3   1.0574  yes
+   5   1.0258  NO
+  10   1.0211  NO
+  20   1.0074  NO
+  robustness [SUB]
+    bin= 10ms  alpha=1.04  g3=1.028 g5=1.033 g10=1.020
+    bin= 20ms  alpha=1.06  g3=1.057 g5=1.026 g10=1.021
+    bin= 50ms  alpha=1.09  g3=1.092 g5=1.054 g10=1.017
+    bin=100ms  alpha=1.13  g3=1.119 g5=1.089 g10=1.040
+    half-units seed=0  alpha=1.30  g3=1.030 g5=1.182 g10=1.032
+    half-units seed=1  alpha=1.22  g3=1.080 g5=1.038 g10=1.055
+    half-units seed=2  alpha=1.32  g3=1.035 g5=1.130 g10=1.033
+    half-units seed=3  alpha=1.36  g3=1.097 g5=1.036 g10=1.038
+    half-units seed=4  alpha=1.30  g3=1.025 g5=1.087 g10=1.023
+
+Forssmann_2017-11-01 TH: 256 units, 155739 bins, alpha = 0.71
+   k      gap  identifiable?
+   2   1.0928  yes
+   3   1.3182  yes
+   5   1.0553  yes
+  10   1.0106  NO
+  20   1.0110  NO
+  robustness [TH]
+    bin= 10ms  alpha=0.65  g3=1.213 g5=1.032 g10=1.015
+    bin= 20ms  alpha=0.71  g3=1.318 g5=1.055 g10=1.011
+    bin= 50ms  alpha=0.82  g3=1.408 g5=1.085 g10=1.021
+    bin=100ms  alpha=0.91  g3=1.328 g5=1.079 g10=1.039
+    half-units seed=0  alpha=0.88  g3=1.195 g5=1.032 g10=1.020
+    half-units seed=1  alpha=0.86  g3=1.079 g5=1.054 g10=1.035
+    half-units seed=2  alpha=0.86  g3=1.076 g5=1.036 g10=1.042
+    half-units seed=3  alpha=0.90  g3=1.322 g5=1.023 g10=1.074
+    half-units seed=4  alpha=0.85  g3=1.088 g5=1.027 g10=1.005
+
+Forssmann_2017-11-01 VISa: 81 units, 155588 bins, alpha = 1.03
+   k      gap  identifiable?
+   2   1.0844  yes
+   3   1.0977  yes
+   5   1.0581  yes
+  10   1.0085  NO
+  20   1.0140  NO
+  robustness [VISa]
+    bin= 10ms  alpha=1.03  g3=1.042 g5=1.070 g10=1.012
+    bin= 20ms  alpha=1.03  g3=1.098 g5=1.058 g10=1.008
+    bin= 50ms  alpha=1.07  g3=1.344 g5=1.103 g10=1.027
+    bin=100ms  alpha=1.13  g3=1.363 g5=1.051 g10=1.053
+    half-units seed=0  alpha=1.12  g3=1.033 g5=1.155 g10=1.052
+    half-units seed=1  alpha=1.08  g3=1.046 g5=1.131 g10=1.018
+    half-units seed=2  alpha=1.08  g3=1.233 g5=1.030 g10=1.017
+    half-units seed=3  alpha=1.07  g3=1.129 g5=1.005 g10=1.014
+    half-units seed=4  alpha=1.19  g3=1.023 g5=1.153 g10=1.034
+
+Forssmann_2017-11-01 VPL: 72 units, 155740 bins, alpha = 1.25
+   k      gap  identifiable?
+   2   1.0835  yes
+   3   1.0520  yes
+   5   1.0436  NO
+  10   1.0271  NO
+  20   1.0107  NO
+  robustness [VPL]
+    bin= 10ms  alpha=1.23  g3=1.076 g5=1.065 g10=1.013
+    bin= 20ms  alpha=1.25  g3=1.052 g5=1.044 g10=1.027
+    bin= 50ms  alpha=1.33  g3=1.116 g5=1.032 g10=1.030
+    bin=100ms  alpha=1.41  g3=1.162 g5=1.034 g10=1.030
+    half-units seed=0  alpha=1.42  g3=1.196 g5=1.113 g10=1.054
+    half-units seed=1  alpha=1.20  g3=1.067 g5=1.114 g10=1.068
+    half-units seed=2  alpha=1.08  g3=1.142 g5=1.037 g10=1.030
+    half-units seed=3  alpha=1.30  g3=1.068 g5=1.052 g10=1.013
+    half-units seed=4  alpha=1.20  g3=1.005 g5=1.075 g10=1.057
+
+=== Moniz_2017-05-15: 606 good units ===
+
+Moniz_2017-05-15 pooled(non-root): 582 units, 161464 bins, alpha = 0.70
+   k      gap  identifiable?
+   2   1.0589  yes
+   3   1.3437  yes
+   5   1.0207  NO
+  10   1.0201  NO
+  20   1.0170  NO
+  robustness [pooled]
+    bin= 10ms  alpha=0.58  g3=1.214 g5=1.019 g10=1.007
+    bin= 20ms  alpha=0.70  g3=1.344 g5=1.021 g10=1.020
+    bin= 50ms  alpha=0.85  g3=1.245 g5=1.024 g10=1.063
+    bin=100ms  alpha=0.92  g3=1.152 g5=1.068 g10=1.026
+    half-units seed=0  alpha=0.79  g3=1.049 g5=1.020 g10=1.036
+    half-units seed=1  alpha=0.77  g3=1.032 g5=1.089 g10=1.003
+    half-units seed=2  alpha=0.84  g3=1.031 g5=1.015 g10=1.040
+    half-units seed=3  alpha=0.77  g3=1.149 g5=1.034 g10=1.002
+    half-units seed=4  alpha=0.81  g3=1.070 g5=1.027 g10=1.009
+
+Moniz_2017-05-15 APN: 185 units, 161464 bins, alpha = 0.90
+   k      gap  identifiable?
+   2   1.1231  yes
+   3   1.2325  yes
+   5   1.0301  NO
+  10   1.0182  NO
+  20   1.0189  NO
+  robustness [APN]
+    bin= 10ms  alpha=0.80  g3=1.108 g5=1.012 g10=1.011
+    bin= 20ms  alpha=0.90  g3=1.232 g5=1.030 g10=1.018
+    bin= 50ms  alpha=1.04  g3=1.359 g5=1.048 g10=1.065
+    bin=100ms  alpha=1.09  g3=1.132 g5=1.016 g10=1.089
+    half-units seed=0  alpha=1.43  g3=1.046 g5=1.007 g10=1.015
+    half-units seed=1  alpha=1.64  g3=1.042 g5=1.095 g10=1.023
+    half-units seed=2  alpha=1.46  g3=1.039 g5=1.011 g10=1.010
+    half-units seed=3  alpha=1.58  g3=1.071 g5=1.037 g10=1.087
+    half-units seed=4  alpha=1.46  g3=1.028 g5=1.013 g10=1.050
+
+Moniz_2017-05-15 CA1: 66 units, 161462 bins, alpha = 1.31
+   k      gap  identifiable?
+   2   1.0991  yes
+   3   1.2342  yes
+   5   1.0579  yes
+  10   1.0244  NO
+  20   1.0640  yes
+  robustness [CA1]
+    bin= 10ms  alpha=1.30  g3=1.128 g5=1.029 g10=1.012
+    bin= 20ms  alpha=1.31  g3=1.234 g5=1.058 g10=1.024
+    bin= 50ms  alpha=1.39  g3=1.352 g5=1.031 g10=1.037
+    bin=100ms  alpha=1.45  g3=1.307 g5=1.073 g10=1.047
+    half-units seed=0  alpha=1.46  g3=1.094 g5=1.010 g10=1.030
+    half-units seed=1  alpha=1.37  g3=1.074 g5=1.036 g10=1.048
+    half-units seed=2  alpha=1.53  g3=1.091 g5=1.030 g10=1.083
+    half-units seed=3  alpha=1.42  g3=1.066 g5=1.033 g10=1.054
+    half-units seed=4  alpha=1.52  g3=1.068 g5=1.025 g10=1.082
+
+Moniz_2017-05-15 DG: 41 units, 161457 bins, alpha = 1.42
+   k      gap  identifiable?
+   2   1.0784  yes
+   3   1.1876  yes
+   5   1.0650  yes
+  10   1.0123  NO
+  20   1.0276  NO
+  robustness [DG]
+    bin= 10ms  alpha=1.43  g3=1.206 g5=1.081 g10=1.017
+    bin= 20ms  alpha=1.42  g3=1.188 g5=1.065 g10=1.012
+    bin= 50ms  alpha=1.44  g3=1.122 g5=1.029 g10=1.055
+    bin=100ms  alpha=1.46  g3=1.049 g5=1.024 g10=1.089
+    half-units seed=0  alpha=1.27  g3=1.177 g5=1.158 g10=1.079
+    half-units seed=1  alpha=1.65  g3=1.067 g5=1.171 g10=1.052
+    half-units seed=2  alpha=1.65  g3=1.187 g5=1.024 g10=1.174
+    half-units seed=3  alpha=1.57  g3=1.128 g5=1.020 g10=1.003
+    half-units seed=4  alpha=1.45  g3=1.152 g5=1.122 g10=1.017
+
+Moniz_2017-05-15 SUB: 57 units, 161225 bins, alpha = 1.02
+   k      gap  identifiable?
+   2   1.1596  yes
+   3   1.0498  NO
+   5   1.0121  NO
+  10   1.0050  NO
+  20   1.0139  NO
+  robustness [SUB]
+    bin= 10ms  alpha=0.99  g3=1.058 g5=1.062 g10=1.031
+    bin= 20ms  alpha=1.02  g3=1.050 g5=1.012 g10=1.005
+    bin= 50ms  alpha=1.11  g3=1.069 g5=1.005 g10=1.039
+    bin=100ms  alpha=1.20  g3=1.159 g5=1.050 g10=1.051
+    half-units seed=0  alpha=0.90  g3=1.007 g5=1.044 g10=1.040
+    half-units seed=1  alpha=1.34  g3=1.091 g5=1.114 g10=1.046
+    half-units seed=2  alpha=1.05  g3=1.113 g5=1.051 g10=1.051
+    half-units seed=3  alpha=0.87  g3=1.077 g5=1.005 g10=1.031
+    half-units seed=4  alpha=1.06  g3=1.130 g5=1.111 g10=1.031
+
+Moniz_2017-05-15 VISam: 111 units, 161463 bins, alpha = 1.08
+   k      gap  identifiable?
+   2   1.0673  yes
+   3   1.1261  yes
+   5   1.0888  yes
+  10   1.0408  NO
+  20   1.0601  yes
+  robustness [VISam]
+    bin= 10ms  alpha=1.06  g3=1.071 g5=1.034 g10=1.013
+    bin= 20ms  alpha=1.08  g3=1.126 g5=1.089 g10=1.041
+    bin= 50ms  alpha=1.16  g3=1.196 g5=1.084 g10=1.095
+    bin=100ms  alpha=1.25  g3=1.059 g5=1.098 g10=1.104
+    half-units seed=0  alpha=1.13  g3=1.031 g5=1.088 g10=1.083
+    half-units seed=1  alpha=1.26  g3=1.209 g5=1.113 g10=1.069
+    half-units seed=2  alpha=1.00  g3=1.026 g5=1.093 g10=1.082
+    half-units seed=3  alpha=1.31  g3=1.073 g5=1.036 g10=1.077
+    half-units seed=4  alpha=1.26  g3=1.208 g5=1.118 g10=1.036
+
+Moniz_2017-05-15 VISpm: 68 units, 161223 bins, alpha = 1.24
+   k      gap  identifiable?
+   2   1.0899  yes
+   3   1.0864  yes
+   5   1.0233  NO
+  10   1.1364  yes
+  20   1.0194  NO
+  robustness [VISpm]
+    bin= 10ms  alpha=1.22  g3=1.047 g5=1.040 g10=1.134
+    bin= 20ms  alpha=1.24  g3=1.086 g5=1.023 g10=1.136
+    bin= 50ms  alpha=1.29  g3=1.095 g5=1.026 g10=1.057
+    bin=100ms  alpha=1.37  g3=1.110 g5=1.006 g10=1.026
+    half-units seed=0  alpha=1.56  g3=1.087 g5=1.048 g10=1.016
+    half-units seed=1  alpha=1.23  g3=1.175 g5=1.139 g10=1.021
+    half-units seed=2  alpha=1.01  g3=1.075 g5=1.119 g10=1.011
+    half-units seed=3  alpha=1.35  g3=1.130 g5=1.221 g10=1.016
+    half-units seed=4  alpha=1.34  g3=1.039 g5=1.068 g10=1.014

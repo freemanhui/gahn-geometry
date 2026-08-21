@@ -1,0 +1,41 @@
+bin width: 100 ms
+
+Cori_2016-12-14 pooled(non-root): task in spont: reference (716, 2335), probe (716, 8441)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.0833     0.0027   0.0805   265.9   1.0926  yes
+   3    0.1285     0.0042   0.1243   282.5   1.2544  yes
+   5    0.1815     0.0071   0.1744   283.3   1.0098  NO
+  10    0.2757     0.0137   0.2620   375.7   1.0277  NO
+  20    0.3587     0.0275   0.3312   293.5   1.0160  NO
+
+Cori_2016-12-14 VISp: task in spont: reference (178, 2335), probe (178, 8441)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.1823     0.0108   0.1714    71.8   1.1242  yes
+   3    0.2498     0.0166   0.2332    77.3   1.0854  yes
+   5    0.3391     0.0278   0.3113    89.4   1.1011  yes
+  10    0.4421     0.0560   0.3860    74.3   1.0472  NO
+  20    0.6046     0.1125   0.4921    74.9   1.0173  NO
+
+Lederberg_2017-12-05 pooled(non-root): task in spont: reference (598, 9294), probe (598, 13226)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.0494     0.0033   0.0461   157.1   1.0987  yes
+   3    0.0695     0.0049   0.0646   194.6   1.1559  yes
+   5    0.1028     0.0084   0.0944   177.1   1.0552  yes
+  10    0.1608     0.0167   0.1441   200.4   1.0213  NO
+  20    0.2442     0.0336   0.2106   191.9   1.0065  NO
+
+Lederberg_2017-12-05 VISp: task in spont: reference (66, 9294), probe (66, 13226)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.2790     0.0293   0.2497    23.8   1.8065  yes
+   3    0.2977     0.0440   0.2537    19.9   1.0583  yes
+   5    0.3773     0.0772   0.3001    16.9   1.1060  yes
+  10    0.4841     0.1514   0.3327    13.2   1.1304  yes
+  20    0.6315     0.3039   0.3275    10.3   1.0110  NO
+
+Richards_2017-10-30 pooled(non-root): task in spont: reference (979, 10034), probe (979, 8111)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.0294     0.0021   0.0273   127.2   1.0958  yes
+   3    0.0378     0.0031   0.0347    91.3   1.2558  yes
+   5    0.0699     0.0051   0.0648   169.5   1.0635  yes
+  10    0.1261     0.0101   0.1160   215.6   1.0165  NO
+  20    0.2011     0.0206   0.1805   225.1   1.0158  NO
