@@ -30,7 +30,9 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("mat", nargs="+", help="spont_*.mat file(s)")
     p.add_argument("--n", type=int, nargs="+", default=[43, 66])
+    p.add_argument("--dump", help="write per-draw gaps to this .npz")
     args = p.parse_args()
+    dump = {}
     for f in args.mat:
         x = loadmat(f, variable_names=["Fsp"])["Fsp"].astype(np.float64)
         print(f"\n{Path(f).stem}: {x.shape[0]} neurons, {x.shape[1]} frames")
@@ -42,6 +44,8 @@ def main() -> None:
                 g = gaps_of(x[idx], (5, 10))
                 g5.append(g[5])
                 g10.append(g[10])
+            dump[f"{Path(f).stem}|{n}|5"] = np.array(g5)
+            dump[f"{Path(f).stem}|{n}|10"] = np.array(g10)
             for k, gs in ((5, g5), (10, g10)):
                 gs = np.array(gs)
                 frac = (gs >= IDENTIFIABILITY_GAP).mean()
@@ -50,6 +54,10 @@ def main() -> None:
                     f"IQR {np.percentile(gs, 25):.3f}-{np.percentile(gs, 75):.3f}, "
                     f"{frac:.0%} of {N_DRAWS} draws >= {IDENTIFIABILITY_GAP}"
                 )
+
+
+    if args.dump:
+        np.savez(args.dump, **dump)
 
 
 if __name__ == "__main__":
