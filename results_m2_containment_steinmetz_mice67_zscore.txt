@@ -1,0 +1,25 @@
+bin width: 20 ms; zscore: True
+
+Hench_2017-06-15 pooled(non-root): task in spont: reference (1153, 50696), probe (1153, 48316)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.0072     0.0017   0.0054    25.9   1.0355  NO
+   3    0.0084     0.0026   0.0058    23.8   1.0789  yes
+   5    0.0148     0.0043   0.0105    32.0   1.0420  NO
+  10    0.0209     0.0087   0.0121    20.8   1.0141  NO
+  20    0.0328     0.0173   0.0154    24.2   1.0089  NO
+
+Hench_2017-06-15 VISp: task in spont: reference (48, 50696), probe (48, 48316)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.0773     0.0415   0.0358     6.4   1.0496  NO
+   3    0.1042     0.0623   0.0419     7.0   1.0389  NO
+   5    0.1444     0.1028   0.0416     6.0   1.0177  NO
+  10    0.2559     0.2082   0.0477     4.7   1.0029  NO
+  20    0.4714     0.4139   0.0575     4.1   1.0025  NO
+
+Tatum_2017-12-06 pooled(non-root): task in spont: reference (789, 40316), probe (789, 72440)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.0128     0.0025   0.0102    54.4   1.3852  yes
+   3    0.0141     0.0038   0.0103    40.0   1.2130  yes
+   5    0.0172     0.0063   0.0109    32.5   1.0653  yes
+  10    0.0254     0.0126   0.0127    29.4   1.0255  NO
+  20    0.0421     0.0254   0.0167    25.9   1.0142  NO

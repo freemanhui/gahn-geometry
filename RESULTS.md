@@ -457,3 +457,17 @@ statistically solid residue of shared structure (excess ≈ 0.02–0.10).**
 For the synthesis: Berkes/Luczak-style rate-weighted claims would read
 this session as strong containment (raw 0.3–0.6); the metric-robust
 shared-geometry content is an order of magnitude smaller.
+
+## 16. Mice 6–7: seventh mouse, same three answers
+
+**2026-08-22 · Steinmetz Hench_2017-06-15 (1153 good units) and
+Tatum_2017-12-06 (789), 19 further populations (new regions ILA, LD, LP,
+PO, RSP, TT).** Raw outputs: `results_m1_steinmetz_mice67*.txt`,
+`results_m2_containment_steinmetz_mice67*.txt`.
+
+Spectral: five marginal excursions at k = 10–20 (1.058–1.087, each failing
+at the neighboring k), none robust-looking; boundary k ≈ 3–5 at seven mice
+and 58 Steinmetz populations. Raw task-in-spont: pooled excess 0.04–0.13,
+VISp 0.29–0.43 — in-band. Z-scored: 0.01–0.06 — the guard-3 collapse
+reproduces in both new mice. The M1/M2 conclusions are stable; further
+Steinmetz sessions are confirmatory-only and deprioritized.
