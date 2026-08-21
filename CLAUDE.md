@@ -30,14 +30,19 @@ what do they show once corrected?
 5. **Preprocessing multiverse, not a single pipeline** — Stringer-orbit
    reviewers will check the orthogonality result carefully.
 
-## State (2026-08-21, scaffold session)
+## State (2026-08-21, M1 session)
 
 - Metrics + battery: done, 11 tests passing.
 - First finding recorded: DMFC identifiability limit (see `RESULTS.md`).
-- Next milestone M1: the generality kill gate — replicate the spectral finding
-  on ≥2 more datasets (Steinmetz 8.9 GB figshare; Stringer figshare). If it does
-  not replicate, the methods framing dies and this reverts to a plain
-  re-analysis paper. `plan/README.md` has the gate criteria.
+- **M1 kill gate PASSED** (2026-08-21): the limit replicates on Steinmetz
+  (3 sessions, 23 populations) and Stringer spont (2 sessions) — robustly
+  non-identifiable beyond k ≈ 3–5, except small-n VISp/CA3 at k ≈ 10.
+  Methods framing confirmed; the identifiability map is now a deliverable.
+  `RESULTS.md` §2 is the authority; raw outputs in `results_m1_*.txt`.
+  Caution: gaps must be computed on row-centered matrices (an uncentered
+  first run gave a different exception list before being caught).
+- Next milestone M2: corrected containment on the tension datasets, starting
+  with the Stringer n = 66 subsample side-check queued in `RESULTS.md`.
 - Venue intent: eLife (fee waiver) + NeurReps/UniReps workshop + COSYNE
   abstract. Dataset access details and venue logistics: see the parent repo's
   `GAHN-research-directives.md` §5–6 (all verified 2026-08).

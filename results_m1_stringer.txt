@@ -1,0 +1,38 @@
+
+spont_M161025_MP030_2016-11-20: 10164 neurons, 15761 frames, alpha = 0.60
+   k      gap  identifiable?
+   2   1.3175  yes
+   3   1.1334  yes
+   5   1.0500  NO
+  10   1.0336  NO
+  20   1.0169  NO
+  50   1.0046  NO
+ 100   1.0010  NO
+  robustness
+    pool=2 frames  alpha=0.67  g3=1.123 g5=1.068 g10=1.037 g20=1.021
+    pool=4 frames  alpha=0.72  g3=1.046 g5=1.071 g10=1.027 g20=1.004
+    n=1000  alpha=0.52  g3=1.066 g5=1.080 g10=1.033 g20=1.014
+    n=2500  alpha=0.50  g3=1.104 g5=1.073 g10=1.049 g20=1.003
+    n=5000  alpha=0.53  g3=1.118 g5=1.037 g10=1.028 g20=1.012
+    half-neurons seed=0  alpha=0.54  g3=1.138 g5=1.054 g10=1.016 g20=1.016
+    half-neurons seed=1  alpha=0.54  g3=1.152 g5=1.018 g10=1.021 g20=1.019
+    half-neurons seed=2  alpha=0.53  g3=1.095 g5=1.042 g10=1.049 g20=1.003
+
+spont_M160907_MP028_2016-09-26: 9392 neurons, 10301 frames, alpha = 0.73
+   k      gap  identifiable?
+   2   1.0774  yes
+   3   1.1795  yes
+   5   1.0333  NO
+  10   1.0784  yes
+  20   1.0116  NO
+  50   1.0042  NO
+ 100   1.0040  NO
+  robustness
+    pool=2 frames  alpha=0.78  g3=1.182 g5=1.052 g10=1.074 g20=1.002
+    pool=4 frames  alpha=0.82  g3=1.186 g5=1.074 g10=1.035 g20=1.020
+    n=1000  alpha=0.67  g3=1.137 g5=1.027 g10=1.009 g20=1.017
+    n=2500  alpha=0.67  g3=1.125 g5=1.070 g10=1.067 g20=1.009
+    n=5000  alpha=0.70  g3=1.143 g5=1.029 g10=1.031 g20=1.012
+    half-neurons seed=0  alpha=0.69  g3=1.221 g5=1.026 g10=1.005 g20=1.006
+    half-neurons seed=1  alpha=0.70  g3=1.088 g5=1.058 g10=1.023 g20=1.014
+    half-neurons seed=2  alpha=0.68  g3=1.116 g5=1.023 g10=1.010 g20=1.016

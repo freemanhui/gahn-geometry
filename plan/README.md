@@ -8,7 +8,14 @@ gate order is not.
 Metrics with rotation nulls and identifiability flags; known-answer battery
 (11 tests); NWB ingest; spectral-check script reproducing the DMFC finding.
 
-## M1 — Generality of the identifiability limit ★ KILL GATE
+## M1 — Generality of the identifiability limit ★ KILL GATE ✔ PASSED (2026-08-21)
+
+Verdict landed between the first two rows: 21/23 Steinmetz populations (3
+sessions/3 mice, 16 regions) and both Stringer spont sessions are robustly
+non-identifiable beyond k ≈ 3–5; two small-n exceptions (Lederberg VISp,
+Richards CA3, identifiable to k ≈ 10) upgrade the identifiability map to a
+deliverable. Full numbers: `RESULTS.md` §2. First M2 side-check queued there:
+subsample Stringer to n = 66 to test the small-n artifact hypothesis.
 
 Run the spectral check on ≥2 further datasets spanning areas and species:
 Steinmetz 2019 (mouse, 42 regions, figshare 9598406, 8.9 GB) and Stringer 2019
