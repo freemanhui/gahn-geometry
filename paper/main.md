@@ -346,14 +346,17 @@ draws each, both sessions pooled); percentages = draws crossing 1.05.
 Diamonds: the full-population gaps the draws come from.
 
 **Figure 3. Containment under the metric guard.** Excess over the
-rotation null at k = 10, raw (blue) vs per-unit standardized (orange).
-Cross-state comparisons collapse; within-state splits survive; V1
-near-orthogonality is unchanged.
+rotation null at k = 10, raw (blue) vs per-unit standardized (orange);
+thin dumbbells = individual sessions/animals (11 total), thick = system
+medians. Cross-state comparisons collapse; within-state interleaved
+splits survive in five animals across two systems; the V1 corner stays
+small in both metrics across three sessions.
 
 **Figure 4. Raw capture against its chance floor.** Every containment
-analysis in this study: raw captured variance vs its k/n rotation null.
-Stringer V1 sits on the chance line; hippocampal/HD systems sit far
-above small floors; at classic (n, k) the floor reaches 0.3–0.4.
+analysis in this study (11 sessions): raw captured variance vs its k/n
+rotation null. Stringer V1 clusters near the chance line at tiny floors;
+hippocampal/HD systems sit far above small floors; at classic (n, k) the
+floor reaches 0.3–0.4.
 
 ## Red-team disposition
 

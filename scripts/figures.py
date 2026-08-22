@@ -98,43 +98,85 @@ def k10_excess(path: str, label_re: str) -> float:
     return float(m.group(1))
 
 
+def interleaved_k10(path: str, tag: str) -> list[float]:
+    """k=10 excesses of the given tag ('raw'/'zsoft') from an interleaved-splits file."""
+    return [float(m) for m in re.findall(
+        rf"\[{tag}\] k=10: captured [\d.]+ excess (-?[\d.]+)", open(path).read())]
+
+
 def fig3() -> None:
-    # (system, raw file+label, soft-z file+label) -- all cited in RESULTS.md 12-15
-    rows = [
-        ("HD ring, within-wake split\n(65 units)", 0.761, 0.462),  # section 14 inline
-        ("hc-11 maze in NREM sleep\n(68 units)",
-         k10_excess("results_m2_hc11.txt", r"maze in NREM\(PREEpoch\)"),
+    """Per-system dumbbells, one thin pair per session, thick = median.
+
+    k = 10 excess, raw vs soft-z. Sources: RESULTS.md sections 12, 14, 15,
+    17-22 and the raw files parsed below.
+    """
+    ring_i = list(zip(interleaved_k10("results_m2_interleaved.txt", "raw")[:2],
+                      interleaved_k10("results_m2_interleaved.txt", "zsoft")[:2]))
+    ring_new = list(zip(interleaved_k10("results_m2_interleaved_peyrache_new.txt", "raw"),
+                        interleaved_k10("results_m2_interleaved_peyrache_new.txt", "zsoft")))
+    maze_b = list(zip(interleaved_k10("results_m2_interleaved.txt", "raw")[2:],
+                      interleaved_k10("results_m2_interleaved.txt", "zsoft")[2:]))
+    maze_g = list(zip(interleaved_k10("results_m2_interleaved_gatsby.txt", "raw"),
+                      interleaved_k10("results_m2_interleaved_gatsby.txt", "zsoft")))
+    nrem = [
+        (k10_excess("results_m2_hc11.txt", r"maze in NREM\(PREEpoch\)"),
          k10_excess("results_m2_hc11_zscore_soft.txt", r"maze in NREM\(PREEpoch\)")),
-        ("hc-11 maze in awake rest",
-         0.611, 0.029),  # section 15: results_m2_hc11_awake.txt k=10
-        ("Steinmetz task in spont\n(pooled, 716 units)",
-         k10_excess("results_m2_containment_steinmetz.txt", r"Cori\S+ pooled"),
-         k10_excess("results_m2_containment_steinmetz_zscore_soft.txt", r"Cori\S+ pooled")),
-        ("Stringer V1 evoked in spont\n(11.6k neurons)",
-         k10_excess("results_m2_containment_stringer.txt", r"evoked\(resp\) in spont:"),
-         k10_excess("results_m2_containment_stringer_zscore.txt", r"evoked\(resp\) in spont \[zscored")),
+        (k10_excess("results_m2_hc11_gatsby.txt", r"maze in NREM\(PREEpoch\)"),
+         k10_excess("results_m2_hc11_gatsby_zsoft.txt", r"maze in NREM\(PREEpoch\)")),
     ]
-    fig, ax = plt.subplots(figsize=(3.5, 2.4), dpi=200)
-    y = np.arange(len(rows))[::-1]
-    for yi, (name, raw, soft) in zip(y, rows):
-        ax.plot([soft, raw], [yi, yi], color=GRID, lw=1.5, zorder=1)
-        ax.scatter([raw], [yi], s=34, color=BLUE, zorder=2)
-        ax.scatter([soft], [yi], s=34, color=ORANGE, zorder=2)
-    ax.scatter([], [], s=34, color=BLUE, label="raw counts")
-    ax.scatter([], [], s=34, color=ORANGE, label="per-unit z-scored")
-    ax.set_yticks(y, [r[0] for r in rows], fontsize=6.5)
+    stein = []
+    for sess in ("Cori\\S+", "Lederberg\\S+", "Richards\\S+", "Forssmann\\S+", "Moniz\\S+"):
+        try:
+            raw = k10_excess("results_m2_containment_steinmetz.txt", sess + " pooled")
+        except AttributeError:
+            raw = k10_excess("results_m2_containment_steinmetz_expansion.txt", sess + " pooled")
+        try:
+            soft = k10_excess("results_m2_containment_steinmetz_zscore_soft.txt", sess + " pooled")
+        except AttributeError:
+            soft = k10_excess("results_m2_containment_steinmetz_mice67_zscore.txt", sess + " pooled")
+        stein.append((raw, soft))
+    stringer = [
+        (k10_excess("results_m2_containment_stringer.txt", r"evoked\(resp\) in spont:"),
+         k10_excess("results_m2_containment_stringer_zscore.txt", r"evoked\(resp\) in spont \[zscored")),
+        (k10_excess("results_m2_containment_stimspont_M170714_MP032_2017-08-01.txt", r"evoked\(resp\) in spont:"),
+         k10_excess("results_m2_containment_stimspont_M170714_MP032_2017-08-01_zscore.txt", r"evoked\(resp\) in spont \[zscored")),
+        (k10_excess("results_m2_containment_stimspont_M170604_MP031_2017-06-27.txt", r"evoked\(resp\) in spont:"),
+         k10_excess("results_m2_containment_stimspont_M170604_MP031_2017-06-27_zscore.txt", r"evoked\(resp\) in spont \[zscored")),
+    ]
+    rows = [
+        ("HD ring, within-wake\n(3 mice, interleaved)", ring_i + ring_new),
+        ("hc-11 within-maze\n(2 rats, interleaved)", maze_b + maze_g),
+        ("hc-11 maze in NREM sleep\n(2 rats)", nrem),
+        ("Steinmetz task in spont\n(5 mice, pooled)", stein),
+        ("Stringer V1 evoked in spont\n(3 sessions, ~12k neurons)", stringer),
+    ]
+    fig, ax = plt.subplots(figsize=(3.6, 2.8), dpi=200)
+    y = np.arange(len(rows))[::-1].astype(float)
+    rng = np.random.default_rng(0)
+    for yi, (name, pairs) in zip(y, rows):
+        offs = np.linspace(-0.16, 0.16, len(pairs)) if len(pairs) > 1 else [0.0]
+        for (raw, soft), dy in zip(pairs, offs):
+            ax.plot([soft, raw], [yi + dy, yi + dy], color=GRID, lw=1.0, zorder=1)
+            ax.scatter([raw], [yi + dy], s=12, color=BLUE, alpha=0.55, lw=0, zorder=2)
+            ax.scatter([soft], [yi + dy], s=12, color=ORANGE, alpha=0.55, lw=0, zorder=2)
+        med_r = float(np.median([p[0] for p in pairs]))
+        med_s = float(np.median([p[1] for p in pairs]))
+        ax.scatter([med_r], [yi], s=46, color=BLUE, zorder=3, edgecolors="white", lw=0.7)
+        ax.scatter([med_s], [yi], s=46, color=ORANGE, zorder=3, edgecolors="white", lw=0.7)
+    ax.scatter([], [], s=46, color=BLUE, label="raw counts (median)")
+    ax.scatter([], [], s=46, color=ORANGE, label="per-unit z-scored (median)")
+    ax.set_yticks(y, [r[0] for r in rows], fontsize=6.3)
     ax.set_xlabel("containment excess over rotation null (k = 10)")
     ax.axvline(0, color=MUTED, lw=0.8)
-    ax.legend(frameon=False, fontsize=6.5, loc="lower right")
-    for s in ("top", "right", "left"):
-        ax.spines[s].set_visible(False)
+    ax.legend(frameon=False, fontsize=6.3, loc="lower right")
+    for s_ in ("top", "right", "left"):
+        ax.spines[s_].set_visible(False)
     ax.grid(axis="x", color=GRID, lw=0.6)
     ax.set_axisbelow(True)
     fig.tight_layout()
     for ext in ("pdf", "png"):
         fig.savefig(OUT / f"fig3_gradient.{ext}")
     plt.close(fig)
-
 
 
 
@@ -175,10 +217,14 @@ def fig4() -> None:
     """Raw capture vs the k/n chance floor, every containment analysis run."""
     files = {
         "hippocampus / HD": ["results_m2_hc11.txt", "results_m2_hc11_awake.txt",
-                              "results_m2_peyrache.txt"],
+                              "results_m2_hc11_gatsby.txt", "results_m2_peyrache.txt",
+                              "results_m2_peyrache_M24.txt", "results_m2_peyrache_M20.txt"],
         "Steinmetz": ["results_m2_containment_steinmetz.txt",
+                       "results_m2_containment_steinmetz_expansion.txt",
                        "results_m2_containment_steinmetz_mice67.txt"],
-        "Stringer V1": ["results_m2_containment_stringer.txt"],
+        "Stringer V1": ["results_m2_containment_stringer.txt",
+                         "results_m2_containment_stimspont_M170714_MP032_2017-08-01.txt",
+                         "results_m2_containment_stimspont_M170604_MP031_2017-06-27.txt"],
     }
     colors = {"hippocampus / HD": BLUE, "Steinmetz": ORANGE, "Stringer V1": AQUA}
     fig, ax = plt.subplots(figsize=(3.0, 2.8), dpi=200)
