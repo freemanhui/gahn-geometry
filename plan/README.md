@@ -56,13 +56,24 @@ never raw capture) on: Stringer spont/natural-images pair, Peyrache th-1
 hc-11. Multiverse over preprocessing. Question: which published-style results
 survive the null, and which were riding identifiability?
 
-## M3 — The synthesis
+## M3 — The synthesis — three-guard framing ratified (2026-08-22)
+
+PI ratified the three-guard framing (chance floor / identifiability with
+size-matched null / metric robustness) as the paper's structure.
+`notes/m3_synthesis.md` holds the synthesis; `notes/cosyne_abstract.md`
+the abstract draft.
 
 The Luczak/Berkes vs Stringer/Avitan tension restated with corrected measures:
 where containment holds, where it fails, and how much of the disagreement was
 measurement. COSYNE abstract carved from whatever is solid by late October.
 
-## M4 — Paper
+## M4 — Paper — full draft under three-guard framing (2026-08-22)
+
+`paper/main.md` is a complete prose draft (abstract, intro, results,
+discussion, methods, captions) with all four figures. Remaining before
+submission: the red-team pass below, citation verification, within-state
+hippocampal split (maze halves), and the M2 loose ends that survived
+prioritization (published-pipeline → metric-axis mapping in particular).
 
 eLife-shaped; methods section leads with the identifiability result. Red-team
 pass against: Stringer 2019 (their own high-dimensionality argument), Luczak
