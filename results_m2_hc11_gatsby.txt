@@ -1,0 +1,17 @@
+80 units; maze 2335 s; NREM in PRE 7113 s; NREM in POST 4577 s
+
+maze in NREM(PREEpoch): reference (80, 71072), probe (80, 23350)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.3762     0.0248   0.3514    32.2   1.3003  yes
+   3    0.4015     0.0376   0.3638    24.1   1.0274  NO
+   5    0.5753     0.0609   0.5144    34.9   1.1127  yes
+  10    0.6870     0.1207   0.5662    31.9   1.1290  yes
+  20    0.8353     0.2512   0.5840    17.5   1.0302  NO
+
+maze in NREM(POSTEpoch): reference (80, 45752), probe (80, 23350)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.4274     0.0248   0.4026    36.9   1.3952  yes
+   3    0.5564     0.0376   0.5187    34.4   1.2127  yes
+   5    0.6059     0.0609   0.5450    36.9   1.0519  yes
+  10    0.7065     0.1207   0.5857    33.0   1.0870  yes
+  20    0.8339     0.2512   0.5827    17.4   1.0021  NO

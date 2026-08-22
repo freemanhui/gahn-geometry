@@ -1,0 +1,17 @@
+22 units; HD tuning (resultant length): median 0.67, 91% of units > 0.3
+
+first->second half: reference (22, 53772), probe (22, 53772)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.6538     0.0896   0.5642    13.2   1.0470  NO
+   3    0.7455     0.1479   0.5976     9.7   1.3693  yes
+   5    0.8441     0.2193   0.6248     9.9   1.1217  yes
+  10    0.9442     0.4488   0.4955     6.9   1.0542  yes
+  20    0.9996     0.9117   0.0879     1.7   1.5208  yes
+
+second->first half: reference (22, 53772), probe (22, 53772)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.6786     0.0883   0.5903    13.0   1.1726  yes
+   3    0.7644     0.1458   0.6186     9.9   1.3413  yes
+   5    0.8563     0.2190   0.6374     9.7   1.2163  yes
+  10    0.9270     0.4456   0.4814     6.3   1.2054  yes
+  20    0.9549     0.9098   0.0451     0.8      inf  yes

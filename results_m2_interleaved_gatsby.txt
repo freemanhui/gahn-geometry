@@ -1,0 +1,14 @@
+
+sub-Gatsby_ses-Gatsby-08022013_behavior+ecephys.nwb maze interleaved: 80 units, odd/even 11931/11381 bins (20+19 blocks of 60s)
+  odd->even [raw] k= 2: captured 0.515 excess 0.490 z 44.9
+  odd->even [raw] k= 5: captured 0.670 excess 0.609 z 41.3
+  odd->even [raw] k=10: captured 0.786 excess 0.666 z 37.5
+  odd->even [zsoft] k= 2: captured 0.133 excess 0.109 z 44.1
+  odd->even [zsoft] k= 5: captured 0.221 excess 0.159 z 40.8
+  odd->even [zsoft] k=10: captured 0.341 excess 0.218 z 39.2
+  even->odd [raw] k= 2: captured 0.513 excess 0.488 z 44.8
+  even->odd [raw] k= 5: captured 0.666 excess 0.605 z 41.0
+  even->odd [raw] k=10: captured 0.784 excess 0.663 z 37.4
+  even->odd [zsoft] k= 2: captured 0.134 excess 0.110 z 47.1
+  even->odd [zsoft] k= 5: captured 0.222 excess 0.161 z 44.3
+  even->odd [zsoft] k=10: captured 0.338 excess 0.214 z 37.8

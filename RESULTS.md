@@ -549,3 +549,39 @@ the > 60 s scale; sub-minute drift remains formally possible and is the
 residual caveat. Note the Peyrache foraging block here is auto-detected
 from LED speed (4940–5368 s, 8 blocks) — shorter than §14's manual
 4800–7200 s window; the interleaving, not the window, is the point.
+
+## 20. Session expansion I: within-state survival replicates in 3 HD animals
+
+**2026-08-22 · Peyrache sub-Mouse24 ses-131213 (22 units, 91% HD-tuned,
+median resultant 0.67) and sub-Mouse20 ses-130514 (17 units, 29% tuned).**
+Raw outputs `results_m2_peyrache_M2{0,4}*.txt`,
+`results_m2_interleaved_peyrache_new.txt`.
+
+Soft-z split-half excess: Mouse24 0.17–0.29 (z 3.3–8.0), interleaved
+k = 10: 0.32 (z 16). Mouse20 0.13–0.38, interleaved k = 10: 0.40 (z 12).
+Within-state guard-3 survival now holds in **three animals** (with
+Mouse32, §14/§19). Caveat these populations are tiny: at n = 17–22 the
+k = 10 floor is 0.44–0.59 (captured 0.72–0.99 rides mostly on the floor),
+so the k ≤ 5 numbers carry the claim; and per §4 the identifiability
+flags at this n are referred to size-matched nulls, not the bare
+threshold. Mouse20's weak tuning (29%) with surviving excess suggests
+the surviving structure is not exclusively the HD ring — consistent with
+ADn carrying additional slow within-state dynamics.
+
+## 21. Session expansion II: hc-11 pattern replicates in a second rat
+
+**2026-08-22 · Grosmark & Buzsáki sub-Gatsby ses-08022013, 80 units;
+same pipelines as §8/§12/§17/§19.** Raw outputs
+`results_m2_hc11_gatsby*.txt`, `results_m2_interleaved_gatsby.txt`.
+
+- Cross-state (maze in NREM, PRE and POST): raw excess 0.51–0.59 →
+  soft-z 0.09–0.12 (z 15–17). The collapse replicates; residue slightly
+  above Buddy's (0.04–0.19 across variants), same order.
+- PRE ≈ POST again (raw 0.51 vs 0.55 at k = 5).
+- Within-maze interleaved blocks: raw 0.66, soft-z 0.21–0.22 (z 38–39) —
+  within-state survival replicates.
+
+Standing counts: cross-state collapse in 2 rats (hc-11) + 5 mice
+(Steinmetz) + 1 mixed-state HD session; within-state guard-3 survival in
+2 rats (hc-11 maze) + 3 mice (HD ring). Stringer pair replication still
+running.
