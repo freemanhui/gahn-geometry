@@ -1,0 +1,6 @@
+hc11 maze in NREM(PRE) k=5: captured 0.505 | uniform null 0.074 | cov-weighted null 0.373±0.037 | excess_u 0.432 excess_w 0.132
+hc11 maze in NREM(PRE) k=10: captured 0.732 | uniform null 0.147 | cov-weighted null 0.560±0.026 | excess_u 0.585 excess_w 0.172
+hc11 maze h1->h2 k=5: captured 0.576 | uniform null 0.074 | cov-weighted null 0.350±0.048 | excess_u 0.503 excess_w 0.226
+hc11 maze h1->h2 k=10: captured 0.733 | uniform null 0.147 | cov-weighted null 0.567±0.029 | excess_u 0.585 excess_w 0.166
+Cori pooled task-in-spont k=5: captured 0.094 | uniform 0.007 | cov-weighted 0.027±0.003 | excess_u 0.087 excess_w 0.067
+Cori pooled task-in-spont k=10: captured 0.165 | uniform 0.014 | cov-weighted 0.052±0.004 | excess_u 0.151 excess_w 0.113

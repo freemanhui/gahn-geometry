@@ -67,6 +67,31 @@ def gap_size_null(
     }
 
 
+def covariance_weighted_frames(
+    x: np.ndarray, k: int, *, n_draws: int = 50, seed: int = 0
+) -> list[np.ndarray]:
+    """Random k-frames with orientations weighted by x's covariance.
+
+    The Elsayed et al. 2016 flavor of subspace null: sample basis vectors
+    as C^(1/2) g (g standard normal) and orthonormalize, so the null
+    subspaces live where the reference data actually has variance. A
+    uniform rotation null is the definitional chance level ("how much
+    would ANY k-dim subspace capture"); this one asks the stricter
+    question "how much would a k-dim subspace drawn from the reference's
+    own variance profile capture". For isotropic x the two coincide.
+    """
+    xc = np.asarray(x, dtype=np.float64)
+    xc = xc - xc.mean(axis=1, keepdims=True)
+    u, s, _ = np.linalg.svd(xc, full_matrices=False)
+    root = u * s  # C^(1/2) up to scale; scale cancels in QR
+    rng = np.random.default_rng(seed)
+    frames = []
+    for _ in range(n_draws):
+        q, _ = np.linalg.qr(root @ rng.standard_normal((root.shape[1], k)))
+        frames.append(q)
+    return frames
+
+
 def top_subspace(x: np.ndarray, k: int) -> np.ndarray:
     """Top-k left singular subspace of a (variables x samples) matrix."""
     u, _, _ = np.linalg.svd(np.asarray(x, dtype=np.float64), full_matrices=False)

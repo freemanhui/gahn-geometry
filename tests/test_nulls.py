@@ -12,6 +12,7 @@ from geometry.metrics.containment import containment, variance_captured
 from geometry.metrics.nulls import (
     IDENTIFIABILITY_GAP,
     corrected_overlap,
+    covariance_weighted_frames,
     gap_size_null,
     rotation_null,
     spectral_gap,
@@ -125,6 +126,31 @@ def test_corrected_overlap_is_zero_for_unrelated_flat_data():
     assert not r["identifiable"], "flat reference must be flagged"
     assert abs(r["excess"]) < 0.05, f"excess should vanish, got {r['excess']:.3f}"
     assert r["overlap"] > 0.05, "raw overlap is nonzero -- which is the trap"
+
+
+def test_covariance_weighted_null_reduces_to_uniform_for_isotropic():
+    """For an isotropic reference the covariance weighting is inert: the
+    weighted null's mean captured variance equals the uniform k/n."""
+    x = isotropic(n=80, n_samples=4000, seed=30)
+    probe = isotropic(n=80, n_samples=1000, seed=31)
+    p = probe - probe.mean(axis=1, keepdims=True)
+    total = (p**2).sum()
+    caps = [((q.T @ p) ** 2).sum() / total
+            for q in covariance_weighted_frames(x, 8, n_draws=100)]
+    assert np.mean(caps) == pytest.approx(8 / 80, rel=0.2)
+
+
+def test_covariance_weighted_null_exceeds_uniform_for_contained_probe():
+    """When the probe lives in the reference's high-variance subspace, the
+    weighted null captures far more than k/n: it is the stricter baseline,
+    per Elsayed et al.'s rationale for covariance-weighted orientations."""
+    x, basis = planted(n=100, k=3, seed=32)
+    probe = basis @ (RNG(33).standard_normal((3, 800)) * 5.0)
+    p = probe - probe.mean(axis=1, keepdims=True)
+    total = (p**2).sum()
+    caps = [((q.T @ p) ** 2).sum() / total
+            for q in covariance_weighted_frames(x, 3, n_draws=100)]
+    assert np.mean(caps) > 3 * (3 / 100)
 
 
 # --- containment ------------------------------------------------------------

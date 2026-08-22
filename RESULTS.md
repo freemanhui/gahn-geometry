@@ -498,3 +498,31 @@ closing the limitation flagged in the paper draft. Caveat: same 68 units,
 single session; the two halves share slow drifts (arousal, electrode),
 which state-homogeneity cannot distinguish from computation-level shared
 structure — noted in the paper's discussion.
+
+## 18. Covariance-weighted null (red-team edit): converges with guard 3
+
+**2026-08-22 · `covariance_weighted_frames` added to `metrics/nulls.py`
+(Elsayed et al. 2016-style: random k-frames oriented by the reference
+covariance; battery now 15 tests). Raw output
+`results_m2_covweighted_null.txt`.** Motivated by the red-team finding
+that the uniform rotation null is adopted prior art (Elsayed lineage) and
+that a covariance-weighted variant is the field's stricter baseline.
+
+| comparison | captured | uniform null | weighted null | excess_u | excess_w |
+|---|---:|---:|---:|---:|---:|
+| hc-11 maze in NREM(PRE), k=10 | 0.73 | 0.15 | 0.56 ± 0.03 | 0.59 | 0.17 |
+| hc-11 maze h1→h2, k=10 | 0.73 | 0.15 | 0.57 ± 0.03 | 0.59 | 0.17 |
+| Cori pooled task-in-spont, k=10 | 0.17 | 0.014 | 0.052 | 0.151 | 0.113 |
+
+Reading: the weighted null **independently corroborates guard 3 by a
+different mechanism** — null subspaces drawn from the reference's own
+variance profile already capture most of a probe that shares its
+firing-rate hierarchy, so the weighted excess (0.13–0.23 in hc-11) lands
+near the z-scored excess (0.07–0.19, §15/§17) without any rescaling.
+Convention going forward: uniform k/n stays as the *definitional* chance
+floor (the published question is "how much would any subspace capture");
+the weighted null is reported alongside as the stricter field-standard
+baseline. Within-state vs cross-state separation narrows under the
+weighted null (0.17–0.23 vs 0.13–0.17 at these k), consistent with the
+weighted null absorbing rate structure that the cross-state comparisons
+were riding.
