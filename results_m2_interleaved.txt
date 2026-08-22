@@ -1,0 +1,28 @@
+
+sub-Mouse32_ses-Mouse32-140820_behavior+ecephys.nwb foraging 4940-5368s interleaved: 65 units, odd/even 2396/1871 bins (4+4 blocks of 60s)
+  odd->even [raw] k= 2: captured 0.419 excess 0.391 z 41.5
+  odd->even [raw] k= 5: captured 0.705 excess 0.628 z 35.7
+  odd->even [raw] k=10: captured 0.919 excess 0.767 z 36.5
+  odd->even [zsoft] k= 2: captured 0.196 excess 0.167 z 22.3
+  odd->even [zsoft] k= 5: captured 0.437 excess 0.360 z 32.3
+  odd->even [zsoft] k=10: captured 0.672 excess 0.520 z 43.8
+  even->odd [raw] k= 2: captured 0.447 excess 0.418 z 42.2
+  even->odd [raw] k= 5: captured 0.726 excess 0.647 z 32.6
+  even->odd [raw] k=10: captured 0.921 excess 0.767 z 32.7
+  even->odd [zsoft] k= 2: captured 0.150 excess 0.120 z 18.7
+  even->odd [zsoft] k= 5: captured 0.395 excess 0.315 z 28.1
+  even->odd [zsoft] k=10: captured 0.660 excess 0.507 z 41.2
+
+sub-Buddy_ses-Buddy-06272013_behavior+ecephys.nwb maze interleaved: 68 units, odd/even 11862/11381 bins (20+19 blocks of 60s)
+  odd->even [raw] k= 2: captured 0.426 excess 0.399 z 61.5
+  odd->even [raw] k= 5: captured 0.638 excess 0.564 z 36.0
+  odd->even [raw] k=10: captured 0.808 excess 0.664 z 33.6
+  odd->even [zsoft] k= 2: captured 0.151 excess 0.122 z 41.2
+  odd->even [zsoft] k= 5: captured 0.246 excess 0.173 z 32.2
+  odd->even [zsoft] k=10: captured 0.377 excess 0.230 z 38.3
+  even->odd [raw] k= 2: captured 0.405 excess 0.378 z 59.7
+  even->odd [raw] k= 5: captured 0.625 excess 0.550 z 36.8
+  even->odd [raw] k=10: captured 0.799 excess 0.654 z 34.4
+  even->odd [zsoft] k= 2: captured 0.134 excess 0.105 z 35.4
+  even->odd [zsoft] k= 5: captured 0.235 excess 0.162 z 31.6
+  even->odd [zsoft] k=10: captured 0.374 excess 0.227 z 36.7

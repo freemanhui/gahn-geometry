@@ -526,3 +526,26 @@ baseline. Within-state vs cross-state separation narrows under the
 weighted null (0.17–0.23 vs 0.13–0.17 at these k), consistent with the
 weighted null absorbing rate structure that the cross-state comparisons
 were riding.
+
+## 19. Interleaved-block splits: the slow-drift account is excluded (>60 s)
+
+**2026-08-22 · Same two within-state testbeds, reference/probe now
+interleaved 60 s blocks (odd vs even) instead of contiguous halves, both
+directions, raw + soft-z.** Script: `scripts/m2_interleaved_splits.py`;
+raw `results_m2_interleaved.txt`. Motivation: §14/§17's caveat that
+contiguous halves share slow drifts (arousal, electrode) that
+state-matching cannot separate from shared computation.
+
+| testbed | soft-z excess (contiguous, §14/§17) | soft-z excess (interleaved) |
+|---|---|---|
+| Peyrache foraging ring (65 u) | 0.16–0.46 | 0.12–0.52 (z 19–44) |
+| hc-11 within-maze (68 u) | 0.07–0.19 | 0.11–0.23 (z 32–41) |
+
+Any drift slower than a minute now contributes equally to reference and
+probe; within-state containment survives unchanged (slightly stronger,
+as expected when drift-induced mismatch between halves is removed). The
+§14/§17 conclusion is no longer attributable to slow nonstationarity at
+the > 60 s scale; sub-minute drift remains formally possible and is the
+residual caveat. Note the Peyrache foraging block here is auto-detected
+from LED speed (4940–5368 s, 8 blocks) — shorter than §14's manual
+4800–7200 s window; the interleaving, not the window, is the point.
