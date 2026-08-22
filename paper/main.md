@@ -30,9 +30,12 @@ population cross the bare threshold. Third, metric: subspace containment
 is not invariant to per-unit rescaling, and the literature's pipelines —
 including two companion papers from one lab — sit on opposite sides.
 Rate-normalizing collapses every cross-state containment we measured
-(hippocampal maze-in-sleep: excess 0.32–0.61 → 0.02–0.19) while
-within-state containment survives in two systems (0.07–0.46) and V1
-near-orthogonality is robust in both metrics. Under all three guards the
+(hippocampal maze-in-sleep, two rats: excess 0.32–0.61 → 0.02–0.19)
+while within-state containment survives in five animals across two
+systems (0.07–0.52, robust to interleaved-block splits that exclude
+slow drift) and V1 evoked-in-spontaneous stays small in both metrics
+across three sessions (raw 0.01–0.20, standardized 0.01–0.11 — an order
+below the hippocampal raw values). Under all three guards the
 disagreement decomposes: near-orthogonality at scale stands; cross-state
 containment in the subspace idiom is largely stable firing-rate
 structure; genuine within-state structure survives every guard.
@@ -186,8 +189,10 @@ metric, k = 10): hippocampal maze-in-NREM-sleep (hc-11, 68 units)
 0.55–0.59 and maze-in-awake-rest 0.56–0.61 (§8, §15); Steinmetz
 task-in-spontaneous, pooled, 0.09–0.15 (0.04–0.33 across k and bin
 widths, rising monotonically with bin width, §6, §9); VISp alone
-0.28–0.36; Stringer V1 evoked-in-spontaneous 0.046 (0.014–0.073 across
-k), with z in the thousands but magnitudes near zero (§7). For the
+0.28–0.36; Stringer V1 evoked-in-spontaneous 0.014–0.20 across three sessions and
+k = 5–20 (§7, §22) — session 1, the lowest, is the one plotted in
+Figures 3–4; the three-session range is quoted throughout — with z in
+the thousands but magnitudes an order below the hippocampal raw values. For the
 Stringer flagship numbers the k/n floor is 0.3–1.1% against measured
 overlaps of 11–23% (their subspace analysis) — guard 1 changes nothing
 there, which is what a well-behaved guard should do on a result that
@@ -200,11 +205,12 @@ cross-state containment: hc-11 maze-in-NREM falls to 0.04–0.19,
 maze-in-awake-rest to 0.02–0.10, Steinmetz pooled to 0.00–0.05, and the
 full-session HD split — which mixes wake and sleep — to ≈ 0 at k ≤ 10
 (§12, §15). It does *not* collapse within-state containment, in either
-system tested: the foraging-block ring split retains 0.16–0.46 (z 24–41,
-§14) and a within-maze split of the same hc-11 session retains 0.07–0.19
-(z 5–23, §17). And it does not move what was already at the floor:
-Stringer V1 reads 0.010–0.035 standardized vs 0.014–0.073 raw (§7,
-§12). Soft and hard standardization barely differ (§12). The
+system tested: the foraging-block ring split retains 0.16–0.46 (z 24–41, §14),
+replicating in two further HD animals (0.13–0.40, §20), and within-maze
+splits retain 0.07–0.23 in both hc-11 rats (§17, §21); interleaved
+60 s block splits exclude slow drift as the carrier in all of these
+(§19–§21). And it does not qualitatively move the V1 corner: standardized
+0.01–0.11 vs raw 0.01–0.20 across three sessions (§7, §12, §22). Soft and hard standardization barely differ (§12). The
 covariance-weighted null corroborates independently: drawn from the
 reference's own variance profile, it lands at 0.56–0.57 in hc-11
 (uniform: 0.15), leaving weighted excesses of 0.13–0.23 — near the

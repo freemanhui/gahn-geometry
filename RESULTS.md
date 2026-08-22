@@ -585,3 +585,29 @@ Standing counts: cross-state collapse in 2 rats (hc-11) + 5 mice
 (Steinmetz) + 1 mixed-state HD session; within-state guard-3 survival in
 2 rats (hc-11 maze) + 3 mice (HD ring). Stringer pair replication still
 running.
+
+## 22. Session expansion III: the V1 corner replicates qualitatively, with a wider range than session 1 suggested
+
+**2026-08-22 · Stringer stimspont sessions M170714_MP032 (13 101 neurons)
+and M170604_MP031 (12 060 neurons), same pipelines as §7/§12.** Raw
+outputs `results_m2_containment_stimspont_M170*.txt`.
+
+Evoked(resp)-in-spont excess, k = 5–20:
+
+| session | raw | soft-z |
+|---|---|---|
+| M170717 (§7, first) | 0.014–0.073 | 0.010–0.035 |
+| M170714 | 0.123–0.174 | 0.062–0.089 |
+| M170604 | 0.143–0.198 | 0.081–0.113 |
+
+Three-session picture: raw 0.01–0.20, soft-z 0.01–0.11. The qualitative
+decomposition stands — V1 evoked-in-spont stays an order below the
+hippocampal raw values (0.51–0.61) and far below the within-state
+benchmark, in both metrics, with z in the thousands (never strictly
+orthogonal). But **"excess ≈ 0 / sits on the chance line" was a
+first-session statement**: sessions 2–3 run 3–4× higher, and the paper
+must quote the range, not the minimum. Fig. 3/4's Stringer points
+(session 1) need a range annotation or all three sessions plotted.
+Also noted: M170604's spont reference has gaps 1.06–1.07 at k = 5–10
+(large-n, so not §4-type inflation) — flagged for the identifiability
+map; not yet robustness-swept.

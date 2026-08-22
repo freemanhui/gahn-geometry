@@ -1,0 +1,16 @@
+
+stimspont_M170714_MP032_2017-08-01 evoked(resp) in spont [zscored-soft]: reference (13101, 8436), probe (13101, 3762)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.0419     0.0002   0.0417  3423.1   1.2344  yes
+   3    0.0544     0.0002   0.0542  2858.7   1.1832  yes
+   5    0.0626     0.0004   0.0622  2573.0   1.1341  yes
+  10    0.0780     0.0008   0.0772  1963.9   1.0265  NO
+  20    0.0905     0.0015   0.0890  1728.0   1.0087  NO
+
+stimspont_M170714_MP032_2017-08-01 stim-frames in spont [zscored-soft]: reference (13101, 8436), probe (13101, 10875)
+   k  captured  null(k/n)   excess       z  ref gap  identifiable?
+   2    0.0234     0.0002   0.0232  2667.2   1.2344  yes
+   3    0.0311     0.0002   0.0309  2367.1   1.1832  yes
+   5    0.0356     0.0004   0.0352  1954.9   1.1341  yes
+  10    0.0455     0.0008   0.0447  1595.1   1.0265  NO
+  20    0.0570     0.0015   0.0555  1488.1   1.0087  NO
