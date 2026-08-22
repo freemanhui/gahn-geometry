@@ -169,7 +169,7 @@ def fig3() -> None:
         med_s = float(np.median([p[1] for p in pairs]))
         ax.scatter([med_r], [yi], s=46, color=BLUE, zorder=3, edgecolors="white", lw=0.7)
         ax.scatter([med_s], [yi], s=46, color=ORANGE, zorder=3, edgecolors="white", lw=0.7)
-    ax.scatter([], [], s=46, color=BLUE, label="raw counts (median)")
+    ax.scatter([], [], s=46, color=BLUE, label="raw metric (median)")
     ax.scatter([], [], s=46, color=ORANGE, label="per-unit z-scored (median)")
     ax.set_yticks(y, [r[0] for r in rows], fontsize=6.3)
     ax.set_xlabel("containment excess over rotation null (k = 10)")
@@ -211,7 +211,8 @@ def fig2() -> None:
         ax.set_axisbelow(True)
     axes[0].set_ylabel(r"gap $\sigma_k/\sigma_{k+1}$")
     axes[0].set_ylim(0.99, 1.34)
-    fig.supxlabel("neurons drawn (Stringer V1 spont, 2 sessions, 50 draws each)",
+    n_draws = len(d[f"{sessions[0]}|43|5"])
+    fig.supxlabel(f"neurons drawn (Stringer V1 spont, 2 sessions, {n_draws} draws each)",
                   fontsize=7, color=MUTED)
     fig.tight_layout(rect=(0, 0.02, 1, 1))
     for ext in ("pdf", "png"):

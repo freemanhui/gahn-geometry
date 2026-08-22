@@ -41,12 +41,12 @@ median gaps fall below 1.05 beyond $k\approx3$--$5$ (a pure $\alpha\approx1$
 power law crosses only near $k\approx11$)---and
 below $\sim$100 neurons the screen itself needs a finite-size null. \emph{Metric}: containment is
 not invariant to per-unit rescaling, and the literature's pipelines sit
-on opposite sides. Rate-normalization strongly attenuates every cross-state containment we
-measured (hippocampal maze-in-sleep excess
-$0.32$--$0.61\rightarrow0.02$--$0.19$; two rats) while within-state
-containment is essentially unchanged in five animals across two systems,
-and V1 evoked-in-spontaneous excess stays small in both metrics (raw
-$0.01$--$0.20$ across three sessions). Under the guards, the
+on opposite sides. Rate-normalization attenuates the large cross-state
+effects (hippocampal maze-in-sleep excess
+$0.32$--$0.61\rightarrow0.02$--$0.19$; two rats), while substantial
+within-state excess remains in all five animals (soft-z $0.22$--$0.51$
+at $k=10$) and V1 evoked-in-spontaneous excess stays small in both
+metrics (raw $0.01$--$0.20$ across three sessions). Under the guards, the
 disagreement decomposes into chance-floor inflation, poorly conditioned
 reference projectors, and undeclared metric plus state mixing.
 \end{abstract}
@@ -160,8 +160,8 @@ directions and is blind to rotations within near-degenerate blocks; see
 \citet{pospisil2025} for cvPCA eigenvector inconsistency under
 signal/noise misalignment in these data.
 
-\textbf{The diagnostic needs its own null.} Random 43--66-neuron subsets
-of a non-identifiable $\sim$10k-neuron population cross the bare 1.05
+\textbf{The diagnostic needs its own null.} Random subsets of 43--66 neurons
+from a non-identifiable $\sim$10k-neuron population cross the bare 1.05
 flag in a substantial fraction of draws (500 draws per size and session;
 Appendix Fig.~\ref{fig:two}): gap statistics inflate at small $n$, and
 bin-width robustness does not protect (rebinned draws reuse the same
@@ -171,12 +171,13 @@ planted-structure alternative.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.50\textwidth]{figs/fig3_gradient.pdf}
+\includegraphics[width=0.46\textwidth]{figs/fig3_gradient.pdf}
 \caption{\textbf{Containment under the metric guard.} Excess over the
-rotation null at $k=10$, raw (blue) vs.\ standardized (orange); one dumbbell per session (15;
-split directions averaged), thick = medians. Cross-state comparisons strongly attenuate;
-within-state splits are essentially unchanged; V1 stays small in both
-metrics.}
+rotation null at $k=10$, raw metric (blue) vs.\ standardized (orange);
+one dumbbell per comparison (15, from 13 unique sessions---each hc-11
+session enters two comparisons; split directions averaged), thick =
+medians. Cross-state comparisons attenuate strongly; substantial
+within-state excess remains; V1 stays small in both metrics.}
 \label{fig:three}
 \end{figure}
 
@@ -199,18 +200,18 @@ containment: maze-in-NREM falls to $0.09$--$0.12$ (second rat) and
 $0.04$--$0.19$ (variants, first rat), maze-in-awake-rest to
 $0.02$--$0.10$, pooled task-in-spontaneous to $0.00$--$0.05$---residues
 that remain above the rotation null but an order below the raw values.
-It leaves within-state containment essentially unchanged: interleaved
-60-s-block splits (balancing sub-minute drift across the split; a
-shared slow latent could still contribute)
-retain $0.12$--$0.52$ in three HD animals and $0.11$--$0.23$ within-maze
-in two rats. And it does not move the V1
-corner ($0.01$--$0.11$ standardized). On the three comparisons run so far, the covariance-weighted
+Within-state excess is also attenuated (by 33--68\% in four of five
+animals at $k=10$) but a substantial residue remains everywhere:
+interleaved 60-s-block splits (balancing sub-minute drift across the
+split; a shared slow latent could still contribute) retain soft-z excess
+$0.22$--$0.51$ across three HD animals and two rats within-maze. The V1 corner barely moves
+($0.01$--$0.11$ standardized). On the three comparisons run so far, the covariance-weighted
 null---drawn from the reference's own variance profile---independently
 lands near the standardized excess. \citet{stringer2019science} themselves
 noted their stimulus/spontaneous overlap concentrates in one
 population-rate dimension; our result generalizes this across datasets and adds the dissociation
 a pure rate account does not predict: the same rescaling that flattens
-cross-state containment leaves within-state containment intact.
+cross-state containment leaves a substantial within-state excess.
 
 \textbf{The decomposition.} The small-excess V1 regime survives all
 guards (raw excess reaches 0.20 in one session, so never strictly
@@ -219,19 +220,18 @@ floor). The subspace operationalization at classic scale would carry a
 $0.10$--$0.30$ floor, a poorly conditioned projector beyond
 $k\approx3$--$5$, and metric dependence; on modern data its cross-state
 version resolves largely into stable firing-rate structure, while
-metric-robust within-state containment survives every guard (ring
+within-state containment survives the chance and metric guards (ring
 reading decoding-backed in the primary HD animal; attractor identity
-not claimed elsewhere).
+not claimed elsewhere; projector stability at these 17--80-unit sizes
+unresolved pending the planned split-half measurement).
 
 \section{Discussion}
 
 ``Fraction of evoked variance in the spontaneous subspace'' is not a
 single well-posed quantity: a nonzero floor, a typically unscreened
-reference projector, a hidden metric parameter. Controlled, the disagreement largely dissolves---the sides
-measured different quantities, and the classics were never subspace
-claims. The guards are portable: report excess over an explicit
-null, screen conditioning at the $k$ used (finite-size null below
-$n\approx100$), declare the metric.
+reference projector, a hidden metric parameter. Controlled, it largely dissolves: the sides measured different
+quantities; the classics were never subspace claims. The guards are portable: report excess over an explicit null, screen
+conditioning at the $k$ used, declare the metric.
 
 \bibliography{neurreps2026}
 
@@ -256,9 +256,9 @@ full-population gaps the draws come from.}
 \caption{\textbf{Raw capture against its chance floor.} Every
 containment analysis in this study (15 unique sessions, some
 contributing multiple comparisons): raw captured variance vs.\ its $k/n$
-rotation null. V1 clusters near the chance line at tiny
-floors; hippocampal/HD systems sit far above small floors; at classic
-$(n,k)$ the floor reaches 0.3--0.4.}
+rotation null. V1 shows low absolute capture but sits above chance at
+tiny floors; hippocampal/HD systems sit far above small floors; at
+classic $(n,k)$ the floor reaches 0.3--0.4.}
 \label{fig:four}
 \end{figure}
 
@@ -266,13 +266,14 @@ $(n,k)$ the floor reaches 0.3--0.4.}
 
 \begin{table}[htbp]
 \centering
-\footnotesize
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{llllll}
 \toprule
-Dataset & Sessions (animals) & Units/neurons & Bins & Metrics & $k$; null draws \\
+Dataset & Sess.\ (anim.) & Units & Bins & Metrics & $k$; draws \\
 \midrule
-Steinmetz Npx & 7 (7 mice) & 41--1{,}769 per pop.\ (60 pops) & 10--100 ms & raw, soft-z & 2--20; 50 \\
-V1 2P spont & 2 (2 mice) & 9{,}392 / 10{,}164 & frames ($\sim$3 Hz), 1--4$\times$ pool & raw & 2--100; --- \\
+Steinmetz Npx & 7 (7 mice) & 41--1{,}769 (60 pops) & 10--100 ms & raw, soft-z & 2--20; 50 \\
+V1 2P spont & 2 (2 mice) & 9{,}392 / 10{,}164 & frames, 1--4$\times$ & raw & 2--100; --- \\
 V1 2P stim/spont & 3 (3 mice) & 11{,}591--13{,}101 & frames & raw, soft-z & 2--20; 50 \\
 HD thalamus & 3 (3 mice) & 17 / 22 / 65 & 100 ms & raw, soft-z & 2--10; 50 \\
 hc-11 CA1 & 2 (2 rats) & 68 / 80 & 100 ms & raw, soft-z & 2--20; 50 \\
@@ -283,12 +284,12 @@ DMFC & 1 (1 monkey) & 54 & 10--100 ms & raw & 2--20; --- \\
 soft-z = per-unit standardization by reference-period s.d.\ floored at
 its median. Rotation nulls use 50 frames per comparison (mean is exact,
 $k/n$); the size-matched stability-screen null uses 500 draws per size
-and session; the covariance-weighted null (50 frames) is reported for
-three benchmark comparisons. Splits: contiguous halves and interleaved
-60 s blocks; directed split estimates are averaged per session in
-Fig.~\ref{fig:three} (15 session points). Independence units for
-replication statements are animals (Steinmetz, HD, hc-11) or sessions
-(V1 2P).}
+and session; the covariance-weighted null (50 frames) covers three
+benchmark comparisons. Splits: contiguous halves and interleaved 60 s
+blocks; directed split estimates are averaged per comparison in
+Fig.~\ref{fig:three} (15 comparisons from 13 unique sessions).
+Independence units for replication statements are animals (Steinmetz,
+HD, hc-11) or sessions (V1 2P).}
 \label{tab:settings}
 \end{table}
 
