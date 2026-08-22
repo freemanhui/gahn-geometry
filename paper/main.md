@@ -156,8 +156,10 @@ to protect near-silent units) collapses every cross-state containment:
 hc-11 maze-in-NREM falls to 0.04–0.19, maze-in-awake-rest to 0.02–0.10,
 Steinmetz pooled to 0.00–0.05, and the full-session HD split — which mixes
 wake and sleep — to ≈ 0 at k ≤ 10 (§12, §15). It does *not* collapse
-within-state containment: the foraging-block ring split retains excess
-0.16–0.46 (z 24–41; §14). And it does not move what was already at the
+within-state containment, in either system tested: the foraging-block ring
+split retains excess 0.16–0.46 (z 24–41; §14), and a within-maze split of
+the same hc-11 session retains 0.07–0.19 (z 5–23; §17) — an order above
+that session's cross-state values under identical rescaling. And it does not move what was already at the
 floor: Stringer V1 reads 0.010–0.035 z-scored versus 0.014–0.073 raw (§7,
 §12). Soft and hard standardization barely differ, ruling out
 noise-amplification artifacts (§12).
@@ -217,10 +219,11 @@ Limitations. Session counts are thin outside Steinmetz (one hc-11
 session, one Stringer stim/spont pair, one Peyrache session);
 deconvolution and epoching multiverse axes are unswept; the zebrafish
 developmental corner (Avitan 2021) is untouched; species span rests on one
-monkey dataset. The within-state/cross-state contrast rests principally
-on the head-direction system, where ground truth is unusually clean — a
-within-state hippocampal split (maze halves) is the natural next
-measurement. The three guards are necessary corrections, not a complete
+monkey dataset. The within-state/cross-state contrast is shown in two
+systems (head-direction ring, §14; hippocampal maze halves, §17) but in
+one session each, and state-homogeneous halves share slow drifts (arousal,
+electrode) that state-matching cannot separate from computation-level
+shared structure. The three guards are necessary corrections, not a complete
 theory of subspace comparison; alignment measures that are metric-free by
 construction (e.g., decoding transfer) complement rather than replace
 them.

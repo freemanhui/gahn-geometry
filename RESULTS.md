@@ -477,3 +477,24 @@ and 60 Steinmetz populations (23 + 18 + 19; §11 count corrected). Raw task-in-s
 VISp 0.29–0.43 — in-band. Z-scored: 0.01–0.06 — the guard-3 collapse
 reproduces in both new mice. The M1/M2 conclusions are stable; further
 Steinmetz sessions are confirmatory-only and deprioritized.
+
+## 17. Within-maze split-half: hippocampal containment survives guard 3 in-state
+
+**2026-08-22 · hc-11 sub-Buddy, MazeEpoch split into 1164 s halves, 100 ms
+bins, both directions, raw and soft-z.** Raw output
+`results_m2_hc11_mazehalves.txt`.
+
+| metric | k=2 | k=5 | k=10 |
+|---|---|---|---|
+| raw excess | 0.33–0.39 | 0.46–0.50 | 0.57–0.59 |
+| soft-z excess | 0.07 | 0.09–0.13 | 0.12–0.19 |
+
+The prediction from §14 holds in hippocampus proper: when reference and
+probe share a behavioral state, containment survives per-unit rescaling
+(soft-z z-scores 5–23), an order above the same session's cross-state
+soft-z values (0.02–0.10, §15) though below the HD ring's 0.16–0.46
+(§14). The within-state/cross-state contrast is now shown in two systems,
+closing the limitation flagged in the paper draft. Caveat: same 68 units,
+single session; the two halves share slow drifts (arousal, electrode),
+which state-homogeneity cannot distinguish from computation-level shared
+structure — noted in the paper's discussion.
