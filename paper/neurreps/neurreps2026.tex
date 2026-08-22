@@ -12,7 +12,7 @@
 
 \jmlrvolume{}
 \firstpageno{1}
-\editors{List of editors' names}
+\editors{}
 \jmlryear{2026}
 \jmlrworkshop{Symmetry and Geometry in Neural Representations}
 
@@ -33,20 +33,22 @@ evoked variance falling in the top-$k$ spontaneous components. We show
 this operationalization requires three guards. \emph{Chance}: a random
 $k$-dimensional subspace captures exactly $k/n$ of any signal's variance
 in expectation---a 10--30-point floor at classic population sizes.
-\emph{Stability}: the top-$k$ projector is defined only as sharply as the
+\emph{Stability}: we screen top-$k$ projector conditioning by the
 spectral boundary gap $\sigma_k/\sigma_{k+1}$; across 60 Neuropixels
 populations (7 mice), $\sim$10,000-neuron two-photon V1, and monkey DMFC,
-measured spectra are locally flatter than their power-law fits and gaps
-fall below 1.05 beyond $k\approx3$--$5$---and below $\sim$100 neurons the
-diagnostic itself needs a finite-size null. \emph{Metric}: containment is
+measured spectra are locally flatter than their power-law fits and
+median gaps fall below 1.05 beyond $k\approx3$--$5$ (a pure $\alpha\approx1$
+power law crosses only near $k\approx11$)---and
+below $\sim$100 neurons the screen itself needs a finite-size null. \emph{Metric}: containment is
 not invariant to per-unit rescaling, and the literature's pipelines sit
-on opposite sides. Rate-normalization collapses every cross-state
-containment we measured (hippocampal maze-in-sleep excess
+on opposite sides. Rate-normalization strongly attenuates every cross-state containment we
+measured (hippocampal maze-in-sleep excess
 $0.32$--$0.61\rightarrow0.02$--$0.19$; two rats) while within-state
-containment survives in five animals across two systems and V1
-near-orthogonality is robust in both metrics (three sessions). Under the
-guards, the disagreement decomposes into chance-floor inflation,
-unstable projectors, and undeclared metric plus state mixing.
+containment is essentially unchanged in five animals across two systems,
+and V1 evoked-in-spontaneous excess stays small in both metrics (raw
+$0.01$--$0.20$ across three sessions). Under the guards, the
+disagreement decomposes into chance-floor inflation, poorly conditioned
+reference projectors, and undeclared metric plus state mixing.
 \end{abstract}
 
 \section{Introduction}
@@ -59,24 +61,25 @@ converges over development toward the average evoked distribution
 \citep{berkes2011}. Larger-scale recordings found stimulus-driven
 activity nearly orthogonal to spontaneous dimensions
 \citep{stringer2019science}, and developmental studies report divergence
-\citep{avitan2021, tragenap2025}; see \citet{avitan2022} for a review.
+\citep{avitan2021, tragenap2025, avitan2022}.
 Notably, the classics never estimated a top-$k$ subspace---their claims
 were occupancy- and distribution-level, with rate-preserving controls,
 and the pattern-level rate critique was already litigated
-\citep{okun2012, fiser2013}. What has become standard since is a
+\citep{okun2012, fiser2013, okun2013}. What has become standard since is a
 \emph{subspace operationalization} of the question: evoked activity is
 (not) contained in the span of the top-$k$ spontaneous components, with
-$k=128$ principal components \citep{stringer2019science}, spans of
-$k\approx27$ selected patterns \citep{avitan2021}, or top-20 pixel
-components \citep{tragenap2025}. We show this operationalization, in any
+$k=128$ principal components \citep{stringer2019science}, count-matched
+spans of selected coactivity patterns \citep{avitan2021}, or the leading
+spontaneous pixel components \citep{tragenap2025}. We show this operationalization, in any
 variant, needs three guards it does not currently carry, and that
 applying them decomposes the disagreement.
 
 Our contribution is not the ingredients---subspace nulls are established
 in motor cortex \citep{elsayed2016, elsayed2017, gallego2018}, and
 eigenvector mixing under small gaps is classical \citep{davis1970,
-north1982}---but (i) the cross-species, cross-scale measurement that
-neural spectra put published $k$ beyond the stability limit; (ii) a
+north1982}, and dimensionality-estimation pitfalls are reviewed
+elsewhere \citep{gao2015, jazayeri2021}---but (i) the cross-species, cross-scale measurement that
+neural spectra put published $k$ beyond a boundary-gap stability screen; (ii) a
 finite-size null for the diagnostic itself; (iii) the demonstration that
 the metric, an undeclared parameter differing \emph{between companion
 papers of one lab}, carries most of the cross-state containment signal;
@@ -92,34 +95,37 @@ $\|U_k^{\top}P\|_F^2/\|P\|_F^2$.
 \textbf{Guard 1 (chance).} By symmetry, a uniformly random
 $k$-dimensional subspace captures exactly $k/n$ of \emph{any} probe's
 variance in expectation; only the null's spread depends on the probe. We
-report \emph{excess} = captured $-$ null with a Monte-Carlo $z$, and
-additionally a covariance-weighted null in the spirit of
-\citet{elsayed2016}---random frames drawn from the reference's own
-variance profile---as the stricter field baseline. At $(k,n)=(20,66)$ the
-uniform floor is $0.30$; at $(128,\,11{,}000)$ it is $0.011$.
+report \emph{excess} = captured $-$ null with a rotation-null
+standardized $z$, plus an \citet{elsayed2016}-style covariance-weighted
+null (frames drawn from the reference's own variance profile; three
+benchmark comparisons so far). The floor is $0.30$ at $(k,n)=(20,66)$
+but $0.011$ at $(128,\,11{,}000)$.
 
-\textbf{Guard 2 (stability).} Containment is invariant to rotations
-\emph{within} $U_k$, so the relevant object is the projector
-$U_kU_k^{\top}$, whose stability under sampling noise is governed by the
+\textbf{Guard 2 (stability screen).} Containment is invariant to
+rotations \emph{within} $U_k$, so the relevant object is the projector
+$U_kU_k^{\top}$, whose sensitivity to sampling noise scales with the
 boundary gap $\sigma_k/\sigma_{k+1}$ \citep{davis1970, north1982}: at
-gap $\approx1$ the boundary dimensions are interchangeable and
-``the top-$k$ subspace'' is an equivalence class whose members differ in
-what they contain. We flag $k$ where the gap falls below $1.05$, and
-crucially, below $n\approx100$ we refer the flag to a size-matched
-subsampling null rather than the bare threshold (\S\ref{sec:results}).
+gap $\approx1$ the boundary dimensions are near-interchangeable at
+practical sample sizes. A small gap does not preclude asymptotic recoverability (that depends
+on the gap relative to estimation error at the available $T$); we
+therefore use it as an explicitly heuristic \emph{screen}: flag $k$ where
+$\sigma_k/\sigma_{k+1}<1.05$, and below $n\approx100$ refer the flag to
+a size-matched subsampling null rather than the bare threshold
+(\S\ref{sec:results}); direct split-half projector measurement is the
+planned complement.
 
 \textbf{Guard 3 (metric).} Principal components of raw (mean-subtracted)
 activity are anchored by high-rate units; per-unit standardization
 weighs units equally. Containment is not invariant between these
-choices. The literature splits on it within one lab: the orthogonality
-analysis of \citet{stringer2019science} subtracts each neuron's mean and
-nothing else, while its companion \citep{stringer2019nature} z-scores
-each cell against spontaneous-period statistics. We therefore report
+choices. The literature splits on it within one lab:
+\citet{stringer2019science} subtract only each neuron's mean, while the
+companion \citep{stringer2019nature} z-scores cells against
+spontaneous-period statistics. We therefore report
 every containment in both metrics (standardization by reference-period
 s.d., floored at its median).
 
-All measures ship with a known-answer battery (15 tests with answers
-independent of the code); datasets are public
+All measures ship with a 15-test known-answer battery; datasets are
+public
 \citep{steinmetz2019, stringer2019science, peyrache2015, grosmark2016,
 nlb2021}.
 
@@ -127,45 +133,50 @@ nlb2021}.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.60\textwidth]{figs/fig1_identifiability.pdf}
-\caption{\textbf{The stability limit generalizes.} Boundary gap vs.\ $k$
-across datasets, with the analytic pure $\alpha=1$ power law and the 1.05
-flag. All data series cross below the flag by $k\approx5$; the analytic
-curve does not---measured spectra are locally flatter than their fits.}
+\includegraphics[width=0.46\textwidth]{figs/fig1_identifiability.pdf}
+\caption{\textbf{The stability screen generalizes.} Boundary gap vs.\
+$k$ across datasets (the Steinmetz series is the median over 60
+populations, band = IQR), with the analytic pure $\alpha=1$ power law
+and the 1.05 flag. Each plotted series crosses below the flag by
+$k\approx5$; the analytic curve does not---measured spectra are locally
+flatter than their fits. Individual-population exceptions are catalogued
+in the results record.}
 \label{fig:one}
 \end{figure}
 
 \textbf{The stability limit.} Across monkey DMFC (54 units), 60
 Neuropixels populations from seven mice (582--1{,}769 units pooled; 26
-regions), and $\sim$10k-neuron two-photon V1, boundary gaps fall below
-1.05 beyond $k\approx3$--$5$ and reach $1.001$--$1.02$ by $k=20$--$100$
-(Fig.~\ref{fig:one}), while published comparisons use $k=10$--$128$. The
-arithmetic matters: a \emph{pure} $\alpha=1.04$ power law
-\citep{stringer2019nature} has gap $((k{+}1)/k)^{\alpha}=1.21$ at $k=5$
-and first crosses 1.05 near $k=21$; measured spectra are locally
-\emph{flatter} than their fits, and the fitted exponent (0.48--1.55
-across populations) is not the operative quantity. Cross-validated PCA
-does not rescue the published $k$: it certifies variance along fixed
-training-repeat directions and is blind to rotations within
-near-degenerate blocks; see \citet{pospisil2025} for published evidence
-that eigenvector estimation is the weak link on these data.
+regions), and $\sim$10k-neuron two-photon V1, median boundary gaps fall
+below 1.05 beyond $k\approx3$--$5$ and reach $1.001$--$1.02$ by
+$k=20$--$100$ (Fig.~\ref{fig:one}; individual-population exceptions are
+catalogued in the results record), while published comparisons use
+$k=10$--$128$. The arithmetic matters: a \emph{pure} $\alpha=1.04$ power
+law \citep{stringer2019nature} has gap
+$((k{+}1)/k)^{\alpha/2}=1.10$ at $k=5$ and first crosses 1.05 near
+$k=11$; measured spectra are locally \emph{flatter} than their fits, and
+the fitted exponent (0.38--1.55 across populations) is not the operative
+quantity. Cross-validated PCA certifies variance along fixed training-repeat
+directions and is blind to rotations within near-degenerate blocks; see
+\citet{pospisil2025} for cvPCA eigenvector inconsistency under
+signal/noise misalignment in these data.
 
 \textbf{The diagnostic needs its own null.} Random 43--66-neuron subsets
 of a non-identifiable $\sim$10k-neuron population cross the bare 1.05
-flag in 20--64\% of draws (Appendix Fig.~\ref{fig:two}): gap statistics
-inflate at small $n$, and bin-width robustness does not protect (rebinned
-draws reuse the same units). A size-matched subsampling null (compare to
-the q95 of same-size draws) restores validity while retaining full power
-on synthetic planted structure.
+flag in a substantial fraction of draws (500 draws per size and session;
+Appendix Fig.~\ref{fig:two}): gap statistics inflate at small $n$, and
+bin-width robustness does not protect (rebinned draws reuse the same
+units). A size-matched subsampling null (compare to the q95 of same-size
+draws) removes these false positives while still detecting the tested
+planted-structure alternative.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.68\textwidth]{figs/fig3_gradient.pdf}
+\includegraphics[width=0.50\textwidth]{figs/fig3_gradient.pdf}
 \caption{\textbf{Containment under the metric guard.} Excess over the
-rotation null at $k=10$, raw (blue) vs.\ standardized (orange); thin
-dumbbells = sessions/animals (11), thick = system medians. Cross-state
-comparisons collapse; within-state splits survive; V1 stays small in
-both metrics.}
+rotation null at $k=10$, raw (blue) vs.\ standardized (orange); one dumbbell per session (15;
+split directions averaged), thick = medians. Cross-state comparisons strongly attenuate;
+within-state splits are essentially unchanged; V1 stays small in both
+metrics.}
 \label{fig:three}
 \end{figure}
 
@@ -178,49 +189,49 @@ chance). Against this benchmark (raw metric, $k=10$): hippocampal
 maze-in-NREM-sleep \citep{grosmark2016} reads $0.55$--$0.59$ across two
 rats; mixed Neuropixels populations read $0.04$--$0.33$ (bin-width
 dependent); large-scale V1 evoked-in-spontaneous reads $0.01$--$0.20$
-across three sessions---always significant ($z$ in the thousands), an
-order below the hippocampal values.
+across three sessions---rotation-null standardized scores ($z$) in the thousands---displacement
+indices, not conventional significance---yet an order below the
+hippocampal values.
 
 Guard 3 then reorders the picture (Fig.~\ref{fig:three}).
-Standardization collapses \emph{every cross-state} containment:
-maze-in-NREM falls to $0.09$--$0.12$ (second rat) and $0.04$--$0.19$
-(variants, first rat), maze-in-awake-rest to $0.02$--$0.10$, pooled
-task-in-spontaneous to $0.00$--$0.05$. It does \emph{not} collapse
-within-state containment: interleaved 60-s-block splits (which exclude
-drift slower than a minute) retain $0.12$--$0.52$ in three HD animals
-and $0.11$--$0.23$ within-maze in two rats. And it does not move the V1
-corner ($0.01$--$0.11$ standardized). The covariance-weighted null
-corroborates independently: drawn from the reference's own variance
-profile, it absorbs the rate hierarchy and lands near the standardized
-excess without any rescaling. \citet{stringer2019science} themselves
+Standardization strongly attenuates \emph{every cross-state}
+containment: maze-in-NREM falls to $0.09$--$0.12$ (second rat) and
+$0.04$--$0.19$ (variants, first rat), maze-in-awake-rest to
+$0.02$--$0.10$, pooled task-in-spontaneous to $0.00$--$0.05$---residues
+that remain above the rotation null but an order below the raw values.
+It leaves within-state containment essentially unchanged: interleaved
+60-s-block splits (balancing sub-minute drift across the split; a
+shared slow latent could still contribute)
+retain $0.12$--$0.52$ in three HD animals and $0.11$--$0.23$ within-maze
+in two rats. And it does not move the V1
+corner ($0.01$--$0.11$ standardized). On the three comparisons run so far, the covariance-weighted
+null---drawn from the reference's own variance profile---independently
+lands near the standardized excess. \citet{stringer2019science} themselves
 noted their stimulus/spontaneous overlap concentrates in one
-population-rate dimension; our result generalizes this across datasets
-under explicit nulls and adds the dissociation a pure rate account does
-not predict: the same rescaling that kills cross-state containment
-\emph{protects} within-state containment.
+population-rate dimension; our result generalizes this across datasets and adds the dissociation
+a pure rate account does not predict: the same rescaling that flattens
+cross-state containment leaves within-state containment intact.
 
-\textbf{The decomposition.} Near-orthogonality at scale survives all
-guards (its flagship numbers sit $20$--$40\times$ above the $k/n$
-floor). The subspace
-operationalization at classic scale would carry a $0.10$--$0.30$ floor,
-an unstable projector beyond $k\approx3$--$5$, and metric dependence;
-tested on modern data, the cross-state version of the classic conclusion
-resolves largely into stable firing-rate structure, while genuine
-within-state attractor containment survives every guard.
+\textbf{The decomposition.} The small-excess V1 regime survives all
+guards (raw excess reaches 0.20 in one session, so never strictly
+orthogonal; flagship overlaps sit $20$--$40\times$ above the $k/n$
+floor). The subspace operationalization at classic scale would carry a
+$0.10$--$0.30$ floor, a poorly conditioned projector beyond
+$k\approx3$--$5$, and metric dependence; on modern data its cross-state
+version resolves largely into stable firing-rate structure, while
+metric-robust within-state containment survives every guard (ring
+reading decoding-backed in the primary HD animal; attractor identity
+not claimed elsewhere).
 
 \section{Discussion}
 
 ``Fraction of evoked variance in the spontaneous subspace'' is not a
-single well-posed quantity: it has a nonzero floor, an often-unstable
-reference projector, and a hidden metric parameter. Controlled, the
-containment-vs.-orthogonality disagreement largely dissolves---the sides
-measured different things at different scales in different metrics, and
-the classic results were never subspace claims to begin with. The guards
-are portable to representational-geometry practice at large: report
-excess over an explicit null, flag boundary-gap stability at the $k$
-actually used (finite-size null below $n\approx100$), and declare the
-metric. The full results record, code, and data links appear in the
-camera-ready version.
+single well-posed quantity: a nonzero floor, a typically unscreened
+reference projector, a hidden metric parameter. Controlled, the disagreement largely dissolves---the sides
+measured different quantities, and the classics were never subspace
+claims. The guards are portable: report excess over an explicit
+null, screen conditioning at the $k$ used (finite-size null below
+$n\approx100$), declare the metric.
 
 \bibliography{neurreps2026}
 
@@ -230,10 +241,10 @@ camera-ready version.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.72\textwidth]{figs/fig2_smalln.pdf}
+\includegraphics[width=0.70\textwidth]{figs/fig2_smalln.pdf}
 \caption{\textbf{Small-$n$ inflation of the stability flag.} Boundary
 gaps of random 43- and 66-neuron subsets of two non-identifiable
-$\sim$10k-neuron V1 populations (50 draws each, both sessions pooled);
+$\sim$10k-neuron V1 populations (500 draws each, both sessions pooled);
 percentages are draws crossing the bare 1.05 flag. Diamonds: the
 full-population gaps the draws come from.}
 \label{fig:two}
@@ -241,13 +252,48 @@ full-population gaps the draws come from.}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.58\textwidth]{figs/fig4_floor.pdf}
+\includegraphics[width=0.54\textwidth]{figs/fig4_floor.pdf}
 \caption{\textbf{Raw capture against its chance floor.} Every
-containment analysis in this study (11 sessions): raw captured variance
-vs.\ its $k/n$ rotation null. V1 clusters near the chance line at tiny
+containment analysis in this study (15 unique sessions, some
+contributing multiple comparisons): raw captured variance vs.\ its $k/n$
+rotation null. V1 clusters near the chance line at tiny
 floors; hippocampal/HD systems sit far above small floors; at classic
 $(n,k)$ the floor reaches 0.3--0.4.}
 \label{fig:four}
 \end{figure}
+
+\section{Analysis settings}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{llllll}
+\toprule
+Dataset & Sessions (animals) & Units/neurons & Bins & Metrics & $k$; null draws \\
+\midrule
+Steinmetz Npx & 7 (7 mice) & 41--1{,}769 per pop.\ (60 pops) & 10--100 ms & raw, soft-z & 2--20; 50 \\
+V1 2P spont & 2 (2 mice) & 9{,}392 / 10{,}164 & frames ($\sim$3 Hz), 1--4$\times$ pool & raw & 2--100; --- \\
+V1 2P stim/spont & 3 (3 mice) & 11{,}591--13{,}101 & frames & raw, soft-z & 2--20; 50 \\
+HD thalamus & 3 (3 mice) & 17 / 22 / 65 & 100 ms & raw, soft-z & 2--10; 50 \\
+hc-11 CA1 & 2 (2 rats) & 68 / 80 & 100 ms & raw, soft-z & 2--20; 50 \\
+DMFC & 1 (1 monkey) & 54 & 10--100 ms & raw & 2--20; --- \\
+\bottomrule
+\end{tabular}
+\caption{Recordings and analysis settings. References are row-centered;
+soft-z = per-unit standardization by reference-period s.d.\ floored at
+its median. Rotation nulls use 50 frames per comparison (mean is exact,
+$k/n$); the size-matched stability-screen null uses 500 draws per size
+and session; the covariance-weighted null (50 frames) is reported for
+three benchmark comparisons. Splits: contiguous halves and interleaved
+60 s blocks; directed split estimates are averaged per session in
+Fig.~\ref{fig:three} (15 session points). Independence units for
+replication statements are animals (Steinmetz, HD, hc-11) or sessions
+(V1 2P).}
+\label{tab:settings}
+\end{table}
+
+\FloatBarrier
+Code, data links, and the full running results record appear in the
+camera-ready version.
 
 \end{document}

@@ -23,13 +23,13 @@ only as sharply as the spectral boundary gap σ_k/σ_{k+1}. Across 60
 Neuropixels populations from seven mice, ~10,000-neuron two-photon V1,
 and monkey DMFC, measured spectra are locally flatter than their
 power-law fits, and boundary gaps fall below 1.05 beyond k ≈ 3–5 — far
-below the k ≈ 21 a pure α ≈ 1 power law would imply, and at the k
+below the k ≈ 10–11 a pure α ≈ 1 power law would imply, and at the k
 published comparisons use. Below ~100 neurons the diagnostic itself needs
 a finite-size null: 20–64% of small random subsets of a non-identifiable
 population cross the bare threshold. Third, metric: subspace containment
 is not invariant to per-unit rescaling, and the literature's pipelines —
 including two companion papers from one lab — sit on opposite sides.
-Rate-normalizing collapses every cross-state containment we measured
+Rate-normalizing strongly attenuates every cross-state containment we measured
 (hippocampal maze-in-sleep, two rats: excess 0.32–0.61 → 0.02–0.19)
 while within-state containment survives in five animals across two
 systems (0.07–0.52, robust to interleaved-block splits that exclude
@@ -67,8 +67,8 @@ a *subspace operationalization* of their conclusion — "evoked activity
 is (not) contained in the top-k spontaneous components" — used across
 the modern literature in several variants: top-k principal components
 (Stringer et al. 2019a, k = 128), spans of selected patterns (Avitan et
-al. 2021, k ≈ 27), single patterns against top-k pixel components
-(Trägenap et al. 2025, k = 20). Our claim: this operationalization, in
+al. 2021, k ≈ 27), single patterns against the leading spontaneous pixel
+components (75%-variance criterion; Trägenap et al. 2025). Our claim: this operationalization, in
 any variant, needs three guards it does not currently carry.
 
 **Guard 1 — what is chance?** The expected fraction of any signal's
@@ -94,8 +94,8 @@ interchangeable, and "the top-k subspace" is an equivalence class whose
 members differ in what they contain. Neural covariance spectra are
 famously near power laws with exponent ≈ 1 (Stringer et al. 2019b). The
 arithmetic matters: a *pure* α = 1.04 power law has boundary ratio
-((k+1)/k)^α = 1.21 at k = 5 and first crosses a 1.05 criterion only at
-k ≈ 21 — but measured spectra are locally *flatter* than their global
+((k+1)/k)^{α/2} = 1.10 at k = 5 and first crosses a 1.05 criterion only
+at k ≈ 11 — but measured spectra are locally *flatter* than their global
 fits (§10), and measured boundary gaps fall below 1.05 beyond k ≈ 3–5 in
 every dataset we examined (§1–§2). Prior dimensionality cautions are
 complementary but distinct. Gao & Ganguli (2015) derive when sampling
@@ -144,7 +144,7 @@ law: for σ_i ∝ i^{−α/2} with α = 1, the boundary ratio is 1.095 at k = 5
 far below this curve (Figure 1): the projector instability we report is
 local flatness relative to the global fit, not a corollary of the power
 law (§10). Second, the exponent itself is not the operative quantity: α
-spans 0.48–1.55 across Steinmetz populations while the gap collapse
+spans 0.38–1.55 across Steinmetz populations while the small-gap regime
 holds everywhere (§2). Note for comparability: our spectra are computed
 on raw spontaneous covariance; the α = 1.04 of Stringer et al. (2019b)
 describes the cvPCA *signal* spectrum after per-cell z-scoring and
@@ -200,11 +200,11 @@ never depended on the floor; our contribution to that corner is the
 metric-robustness confirmation below.
 
 The third guard reorders the rest. Standardizing each unit by its
-reference-period s.d. (floored at its median) collapses every
+reference-period s.d. (floored at its median) strongly attenuates every
 cross-state containment: hc-11 maze-in-NREM falls to 0.04–0.19,
 maze-in-awake-rest to 0.02–0.10, Steinmetz pooled to 0.00–0.05, and the
 full-session HD split — which mixes wake and sleep — to ≈ 0 at k ≤ 10
-(§12, §15). It does *not* collapse within-state containment, in either
+(§12, §15). It leaves within-state containment essentially unchanged, in either
 system tested: the foraging-block ring split retains 0.16–0.46 (z 24–41, §14),
 replicating in two further HD animals (0.13–0.40, §20), and within-maze
 splits retain 0.07–0.23 in both hc-11 rats (§17, §21); interleaved
@@ -348,7 +348,7 @@ Diamonds: the full-population gaps the draws come from.
 **Figure 3. Containment under the metric guard.** Excess over the
 rotation null at k = 10, raw (blue) vs per-unit standardized (orange);
 thin dumbbells = individual sessions/animals (11 total), thick = system
-medians. Cross-state comparisons collapse; within-state interleaved
+medians. Cross-state comparisons strongly attenuate; within-state interleaved
 splits survive in five animals across two systems; the V1 corner stays
 small in both metrics across three sessions.
 

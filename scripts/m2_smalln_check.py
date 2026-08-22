@@ -31,6 +31,7 @@ def main() -> None:
     p.add_argument("mat", nargs="+", help="spont_*.mat file(s)")
     p.add_argument("--n", type=int, nargs="+", default=[43, 66])
     p.add_argument("--dump", help="write per-draw gaps to this .npz")
+    p.add_argument("--draws", type=int, default=N_DRAWS)
     args = p.parse_args()
     dump = {}
     for f in args.mat:
@@ -39,7 +40,7 @@ def main() -> None:
         for n in args.n:
             rng = np.random.default_rng(0)
             g5, g10 = [], []
-            for _ in range(N_DRAWS):
+            for _ in range(args.draws):
                 idx = rng.choice(x.shape[0], size=n, replace=False)
                 g = gaps_of(x[idx], (5, 10))
                 g5.append(g[5])
@@ -52,7 +53,7 @@ def main() -> None:
                 print(
                     f"  n={n:>3} k={k:>2}: median gap {np.median(gs):.3f}, "
                     f"IQR {np.percentile(gs, 25):.3f}-{np.percentile(gs, 75):.3f}, "
-                    f"{frac:.0%} of {N_DRAWS} draws >= {IDENTIFIABILITY_GAP}"
+                    f"{frac:.0%} of {args.draws} draws >= {IDENTIFIABILITY_GAP}"
                 )
 
 

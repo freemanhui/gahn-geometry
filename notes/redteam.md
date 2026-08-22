@@ -201,3 +201,23 @@ not only the dimensionless ratio.
    scale were triply exposed" phrasing — replace with "the subspace
    operationalization at classic scale would be triply exposed"; we
    measured that operationalization on modern data, not their data.
+
+## Post-review corrections (2026-08-22, external editorial pass)
+
+1. **Arithmetic error propagated from cluster B's threat 2**: the k≈21
+   crossing used ((k+1)/k)^α instead of ((k+1)/k)^{α/2}. Correct: for
+   α = 1.04 the gap at k = 5 is 1.099 and the 1.05 crossing is k ≈ 11.
+   The qualitative point (measured k≈3–5 ≪ pure-power-law crossing)
+   stands; all documents corrected.
+2. Trägenap 2025 published Methods use leading spontaneous PCs by a
+   75%-variance criterion, not a fixed k = 20 (the k = 20 figure came
+   from the preprint reading); corrected everywhere.
+3. Elsayed & Cunningham 2017 title is "an *expected* byproduct", not
+   "important" (bib fixed). Pospisil & Pillow attribution narrowed to
+   cvPCA eigenvector inconsistency under signal/noise misalignment.
+4. Language calibrated per review: "collapses" → "strongly attenuates";
+   "near-orthogonality" → operational small-excess statements;
+   "attractor containment" → "metric-robust within-state containment";
+   z described as rotation-null standardized scores; "identifiability"
+   → heuristic boundary-gap stability screen; drift claim narrowed to
+   "balances sub-minute drift across splits".

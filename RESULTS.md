@@ -611,3 +611,41 @@ must quote the range, not the minimum. Fig. 3/4's Stringer points
 Also noted: M170604's spont reference has gaps 1.06–1.07 at k = 5–10
 (large-n, so not §4-type inflation) — flagged for the identifiability
 map; not yet robustness-swept.
+
+## 23. Corrections from an external editorial review (visible per rule 3)
+
+**2026-08-22.** An external editorial pass on the NeurReps abstract found
+five substantive issues; all are now fixed across the abstract,
+`paper/main.md`, and `notes/redteam.md`:
+
+1. **Arithmetic error (ours, propagated from the red-team cluster B
+   note):** the pure-power-law crossing used ((k+1)/k)^α instead of
+   ((k+1)/k)^{α/2}. Correct values: gap 1.099 at k = 5 for α = 1.04,
+   crossing 1.05 at k ≈ 11 (not 21). §10's formula was always right; the
+   prose claim built on the wrong exponent was not. Qualitative point
+   unchanged (measured boundary k ≈ 3–5 ≪ 11).
+2. **α range:** with 60 populations the minimum is 0.38 (Hench ACA), not
+   the 0.48 of the first 23 populations; all "0.48–1.55" replaced.
+3. **§4 percentages re-estimated at 500 draws** (was 50):
+   per-session 22–68% of draws ≥ 1.05 at n = 43–66, k = 5–10
+   (`results_m2_smalln_check_500.txt`); fig 2 regenerated.
+4. **Claim-language calibration:** "collapses" → "strongly attenuates"
+   (residues reach 0.19); "identifiability" → heuristic boundary-gap
+   stability screen (a small gap does not preclude asymptotic
+   recoverability — Davis–Kahan does not justify a universal 1.05
+   cutoff); "attractor containment" → "metric-robust within-state
+   containment" (decoding backs the ring reading only in Mouse32;
+   Mouse20 is 29% tuned); interleaved splits "balance sub-minute drift"
+   rather than "exclude slow drift" (a shared slow latent survives
+   interleaving); z described as rotation-null standardized scores.
+5. **Reference fixes:** Elsayed & Cunningham 2017 = "an *expected*
+   byproduct"; Pospisil & Pillow title/issue completed and attribution
+   narrowed; Trägenap 2025 uses a 75%-variance leading-PC criterion, not
+   fixed k = 20; Okun et al. 2013 reply added to the Okun/Fiser exchange
+   citations; figure counts corrected (15 unique sessions; fig 3 now one
+   averaged point per session).
+
+Follow-ups this creates: direct projector-stability measurement
+(split-half principal angles under autocorrelation-preserving nulls) and
+detrending/phase-randomized drift controls are now explicitly promised
+as planned work.

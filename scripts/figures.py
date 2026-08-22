@@ -104,20 +104,26 @@ def interleaved_k10(path: str, tag: str) -> list[float]:
         rf"\[{tag}\] k=10: captured [\d.]+ excess (-?[\d.]+)", open(path).read())]
 
 
+def avg_pairs(vals: list[float]) -> list[float]:
+    """Average consecutive (directed) estimates into one value per session."""
+    return [(vals[i] + vals[i + 1]) / 2 for i in range(0, len(vals), 2)]
+
+
 def fig3() -> None:
-    """Per-system dumbbells, one thin pair per session, thick = median.
+    """Per-system dumbbells, one thin pair per SESSION (directed interleaved
+    estimates averaged), thick = median. 15 session points total.
 
     k = 10 excess, raw vs soft-z. Sources: RESULTS.md sections 12, 14, 15,
     17-22 and the raw files parsed below.
     """
-    ring_i = list(zip(interleaved_k10("results_m2_interleaved.txt", "raw")[:2],
-                      interleaved_k10("results_m2_interleaved.txt", "zsoft")[:2]))
-    ring_new = list(zip(interleaved_k10("results_m2_interleaved_peyrache_new.txt", "raw"),
-                        interleaved_k10("results_m2_interleaved_peyrache_new.txt", "zsoft")))
-    maze_b = list(zip(interleaved_k10("results_m2_interleaved.txt", "raw")[2:],
-                      interleaved_k10("results_m2_interleaved.txt", "zsoft")[2:]))
-    maze_g = list(zip(interleaved_k10("results_m2_interleaved_gatsby.txt", "raw"),
-                      interleaved_k10("results_m2_interleaved_gatsby.txt", "zsoft")))
+    ring_i = list(zip(avg_pairs(interleaved_k10("results_m2_interleaved.txt", "raw")[:2]),
+                      avg_pairs(interleaved_k10("results_m2_interleaved.txt", "zsoft")[:2])))
+    ring_new = list(zip(avg_pairs(interleaved_k10("results_m2_interleaved_peyrache_new.txt", "raw")),
+                        avg_pairs(interleaved_k10("results_m2_interleaved_peyrache_new.txt", "zsoft"))))
+    maze_b = list(zip(avg_pairs(interleaved_k10("results_m2_interleaved.txt", "raw")[2:]),
+                      avg_pairs(interleaved_k10("results_m2_interleaved.txt", "zsoft")[2:])))
+    maze_g = list(zip(avg_pairs(interleaved_k10("results_m2_interleaved_gatsby.txt", "raw")),
+                      avg_pairs(interleaved_k10("results_m2_interleaved_gatsby.txt", "zsoft"))))
     nrem = [
         (k10_excess("results_m2_hc11.txt", r"maze in NREM\(PREEpoch\)"),
          k10_excess("results_m2_hc11_zscore_soft.txt", r"maze in NREM\(PREEpoch\)")),

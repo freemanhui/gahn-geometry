@@ -1,0 +1,12 @@
+
+spont_M161025_MP030_2016-11-20: 10164 neurons, 15761 frames
+  n= 43 k= 5: median gap 1.048, IQR 1.026-1.086, 48% of 500 draws >= 1.05
+  n= 43 k=10: median gap 1.031, IQR 1.018-1.053, 26% of 500 draws >= 1.05
+  n= 66 k= 5: median gap 1.044, IQR 1.025-1.072, 43% of 500 draws >= 1.05
+  n= 66 k=10: median gap 1.026, IQR 1.015-1.046, 22% of 500 draws >= 1.05
+
+spont_M160907_MP028_2016-09-26: 9392 neurons, 10301 frames
+  n= 43 k= 5: median gap 1.071, IQR 1.040-1.127, 68% of 500 draws >= 1.05
+  n= 43 k=10: median gap 1.043, IQR 1.026-1.078, 45% of 500 draws >= 1.05
+  n= 66 k= 5: median gap 1.065, IQR 1.038-1.113, 62% of 500 draws >= 1.05
+  n= 66 k=10: median gap 1.040, IQR 1.024-1.066, 37% of 500 draws >= 1.05
