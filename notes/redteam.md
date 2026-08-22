@@ -106,7 +106,70 @@ past k ≈ 3–5, and the metric dependence. Guard 3 then adds: even the
 compressed subspace version's raw-metric signal is rate-anchored
 (consistent with, and citing, Okun 2012 at the pattern level).
 
-## Cluster B: Stringer 2019 ×2 + Avitan 2021 + Trägenap 2025 (pending)
+## Cluster B: Stringer 2019 ×2 + Avitan 2021 + Trägenap 2025 (COMPLETE)
+
+**Threat 1 (fix before all else): the rotation-invariance objection.**
+Containment/principal-angle measures are invariant to rotations WITHIN
+the top-k subspace; only the projector matters, and projector stability
+is governed by the boundary gap λ_k − λ_{k+1} (Davis–Kahan). Our
+σ_k/σ_{k+1} IS the boundary gap in ratio form, so the substance stands —
+but every "the basis is not identifiable" phrasing must become "the
+top-k subspace (projector) is unstable at k where the boundary gap is
+small"; a near-degenerate block strictly inside the top k is harmless.
+
+**Threat 2: the α arithmetic trap.** ((k+1)/k)^1.04 first crosses 1.05 at
+k ≈ 21, not 3–5. §10 already holds the reconciliation (measured spectra
+are locally flatter than their global power-law fits); it must be stated
+prominently with the arithmetic shown, or the 1.05 flag reads as tuned.
+Deeper fix available: report gap vs estimation error (Davis–Kahan form),
+not only the dimensionless ratio.
+
+**Facts verified (Methods-level):**
+- Stringer *Science* 2019 (orthogonality): mean subtraction ONLY — raw
+  side of the metric axis. Stimulus subspace = span of 32 trial-averaged
+  responses (k=32, not an eigenbasis); spont subspace = top 128 PCs;
+  overlap = SVD of E_B^T R with held-out cvPCA variance. Random-subspace
+  null exists but only for decoding, never for the 11%/23% overlap
+  numbers. k/n floor there = 0.3–1.1% vs measured 11–23%: **our guard
+  changes nothing on their flagship numbers — say so explicitly.** They
+  ALSO already report the shared variance is ~one mean-rate dimension
+  (96%/86% in one dim, 85% positive weights; ephys fig. S14): prior art
+  for guard 3 — claim generalization + within/cross-state dissociation +
+  explicit nulls, not discovery.
+- Stringer *Nature* 2019 (α=1.04±0.02, dims 11–500): **z-scored per cell
+  against spontaneous-period stats AND top-32 spontaneous PCs projected
+  out before the spectrum.** Companion papers, opposite metric sides,
+  two months apart — the metric split runs within one lab. cvPCA
+  certifies reliable variance along fixed directions from a training
+  repeat; it is blind to rotations within near-degenerate blocks and
+  never tests eigenvector stability (their own caveat: unbiased "if u_n
+  is an eigenvector of the signal variance").
+- **Pospisil & Pillow PNAS 2025** (cite prominently): cvPCA converges to
+  wrong values when signal/noise eigenvectors misalign; corrected
+  spectrum is a broken power law (α₁≈0.5 then α₂≈1.2), ~10 dominant
+  modes ≈ 30% of variance. Published corroboration that eigenvector
+  estimation is the weak link on this exact dataset. Cuts both ways:
+  stop leaning on "α ≈ 1 exactly" anywhere.
+- Avitan 2021: binarized (mean+2SD threshold) vectors; subspace = orth()
+  span of ~27 selected patterns (k matched across epochs — neutralizes
+  k/n BETWEEN conditions, but the floor itself is never reported, and
+  the developmental trend is exposed if N drifts with age: **cheap
+  re-analysis opportunity — recompute their unexplained fraction against
+  the K/N floor per fish**).
+- Trägenap 2025: pixel patterns, unit-length; alignment of single evoked
+  patterns to top-20 spont PCs (k=20 unjustified, no sensitivity
+  analysis); null = Fourier-phase-randomized, spatial-correlation-
+  matched — STRONGER than an isotropic rotation null; expect the
+  "your null is a straw man" objection → report a structure-matched
+  null variant alongside (covariance-weighted null of §18 partly
+  answers this).
+- Scope limit: our raw-vs-z-scored arms do not span Avitan
+  (binarized) or Trägenap (unit-length pixels) — scope the multiverse
+  claim to spike-count/deconvolved data or add arms.
+- M1 replication-fidelity note: our Stringer α (0.60–0.73) is raw spont
+  covariance WITHOUT z-scoring or top-32 projection — by construction
+  different from their 1.04; RESULTS.md §2 notes the signal-spectrum
+  distinction and must add the z-score/projection differences.
 
 ## Required paper edits (running list)
 
