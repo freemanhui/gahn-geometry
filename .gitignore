@@ -12,3 +12,10 @@ results/
 figures/
 *.egg-info/
 .pytest_cache/
+.DS_Store
+/tmp/
+/output/
+*.aux
+*.blg
+*.log
+*.out

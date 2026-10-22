@@ -45,6 +45,9 @@ def containment(
     variance in few directions, so single random subspaces catch wildly varying
     amounts. The Monte Carlo therefore earns its cost by estimating `null_std`,
     which turns an excess into a z-score; the mean could be had analytically.
+    ``identifiable`` is a legacy alias of the heuristic ``gap_screen_passed``.
+    Neither certifies recoverability; small populations require a size-matched
+    null, as indicated by ``requires_size_matched_null``.
     """
     n = reference.shape[0]
     obs = variance_captured(reference, probe, k)
@@ -69,5 +72,7 @@ def containment(
         "z": (obs - null) / null_std if null_std > 0 else float("inf"),
         "reference_gap": gap,
         "identifiable": gap >= IDENTIFIABILITY_GAP,
+        "gap_screen_passed": gap >= IDENTIFIABILITY_GAP,
+        "requires_size_matched_null": n < 100,
         "k": float(k),
     }

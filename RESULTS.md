@@ -649,3 +649,16 @@ Follow-ups this creates: direct projector-stability measurement
 (split-half principal angles under autocorrelation-preserving nulls) and
 detrending/phase-randomized drift controls are now explicitly promised
 as planned work.
+## Software maintenance (2026-10-22)
+
+Public-release preparation adds a locked Python environment, documentation,
+CI configuration, and explicit heuristic stability-screen fields. The legacy
+`identifiable` output is retained for compatibility; it does not certify
+recoverability. `requires_size_matched_null` reports the small-population
+caveat. `spectral_gap` and `top_subspace` now row-center internally, matching
+the standing preprocessing convention. Known-answer tests verify invariance
+to constant per-neuron offsets. The expanded battery passes 18 tests.
+All four figures regenerate from archived result inputs. This verifies the
+software paths, not a new analysis of neural data; historical measurements
+below have not been rerun or revised. Direct split-half projector stability
+and the AC-requested threshold-sensitivity analysis remain outstanding.

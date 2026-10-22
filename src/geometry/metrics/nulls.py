@@ -5,36 +5,29 @@ through 2026-08-21) where these corrections were developed the hard way: raw
 subspace overlap confounds alignment with identifiability, and the uncorrected
 version inflated that project's headline effect roughly twofold.
 
-The core facts this module encodes:
-
-1. When a spectrum is near-flat, the "top-k subspace" is not identifiable --
-   any orthonormal set spanning roughly equal-variance directions is as good as
-   any other -- so a measured overlap reflects the arbitrariness of the
-   decomposition, not alignment. Neural population covariance follows a power
-   law (alpha ~ 1), which sits at or past this limit for k beyond ~2-3
-   (measured on monkey DMFC: sigma_k/sigma_k+1 = 1.04 at k=5, 1.02 at k=10).
-
-2. The honest baseline is therefore empirical, not analytic: compare against
-   randomly oriented subspaces of the same dimension. If the reference subspace
-   is arbitrary, observed and null match and the excess is zero; if it is
-   meaningful, the excess measures genuine alignment.
+The rotation-null expectation is analytically k/n; Monte Carlo estimates its
+spread. Small boundary gaps flag potential sensitivity to estimation noise,
+not a proof of non-recoverability or inflated containment. Recovery depends on
+sampling error relative to the gap. Below roughly 100 units, calibrate the
+screen with a size-matched null. See RESULTS.md for measured evidence.
 """
 
 from __future__ import annotations
 
 import numpy as np
 
-IDENTIFIABILITY_GAP = 1.05  # sigma_k/sigma_{k+1} below this: top-k arbitrary
+IDENTIFIABILITY_GAP = 1.05  # Heuristic screen, not a recoverability guarantee.
 
 
 def spectral_gap(x: np.ndarray, k: int) -> float:
     """sigma_k / sigma_{k+1} of a data matrix (rows = variables).
 
-    Near 1 means dimensions k and k+1 are statistically interchangeable, so the
-    top-k subspace is not identifiable and top-k comparisons at this k are
-    comparing arbitrary bases.
+    Rows are centered internally. A ratio near 1 is a conditioning warning;
+    statistical recoverability also depends on the available sample size.
     """
-    s = np.linalg.svd(np.asarray(x, dtype=np.float64), compute_uv=False)
+    xc = np.asarray(x, dtype=np.float64)
+    xc = xc - xc.mean(axis=1, keepdims=True)
+    s = np.linalg.svd(xc, compute_uv=False)
     s = s[s > 1e-12]
     if len(s) <= k:
         return float("inf")
@@ -94,7 +87,9 @@ def covariance_weighted_frames(
 
 def top_subspace(x: np.ndarray, k: int) -> np.ndarray:
     """Top-k left singular subspace of a (variables x samples) matrix."""
-    u, _, _ = np.linalg.svd(np.asarray(x, dtype=np.float64), full_matrices=False)
+    xc = np.asarray(x, dtype=np.float64)
+    xc = xc - xc.mean(axis=1, keepdims=True)
+    u, _, _ = np.linalg.svd(xc, full_matrices=False)
     return u[:, :k]
 
 
@@ -123,7 +118,8 @@ def corrected_overlap(
 
     Returns the raw overlap, the rotation null, their difference (`excess` --
     the defensible quantity), and the reference's spectral gap at k so
-    non-identifiable comparisons are flagged rather than silently reported.
+    conditioning can be inspected. ``identifiable`` is a legacy alias of the
+    heuristic ``gap_screen_passed``; neither certifies recoverability.
     """
     n = reference.shape[0]
     u = top_subspace(reference, k)
@@ -137,5 +133,7 @@ def corrected_overlap(
         "excess": obs - null,
         "reference_gap": gap,
         "identifiable": gap >= IDENTIFIABILITY_GAP,
+        "gap_screen_passed": gap >= IDENTIFIABILITY_GAP,
+        "requires_size_matched_null": n < 100,
         "k": float(k),
     }

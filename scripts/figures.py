@@ -267,10 +267,7 @@ def fig4() -> None:
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     fig1()
-    try:
-        fig3()
-    except (FileNotFoundError, AttributeError) as e:
-        print(f"fig3 skipped (input pending): {e!r}")
+    fig3()
     fig2()
     fig4()
     print("done:", sorted(p.name for p in OUT.iterdir()))
