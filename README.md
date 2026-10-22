@@ -30,7 +30,7 @@ the underlying data analyses. Missing figure inputs cause an error.
 - `paper/neurreps/neurreps2026.tex`: workshop manuscript source.
 - `paper/neurreps/neurreps2026.pdf`: archived anonymous submission PDF.
 - `RESULTS.md`: measurements, provenance, caveats, and visible withdrawals.
-- `results_*.txt`: archived analysis outputs cited by the results record.
+- [`results/archived/`](results/archived/): archived analysis outputs cited by the results record.
 - `src/geometry/metrics/`: containment, overlap, and null models.
 - `tests/`: synthetic known-answer tests.
 - `docs/reproduction.md`: dataset sources and analysis entry points.

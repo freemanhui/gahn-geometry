@@ -70,7 +70,7 @@ The DMFC k ≈ 2–3 limit is an upper bound, not a floor.
 **Stringer arm.** Deconvolved spontaneous activity (`Fsp`), frames as bins
 (~3 Hz effective), robustness by 2×/4× frame pooling and neuron subsampling
 (n = 1000/2500/5000, one draw each, plus half-population × 3 seeds); raw
-output `results_m1_stringer.txt`:
+output `results/archived/results_m1_stringer.txt`:
 
 | session | neurons | α | g3 | g5 | g10 |
 |---|---:|---:|---:|---:|---:|
@@ -151,7 +151,7 @@ rested on the survivors), but its "map upgraded to deliverable" now reads
 
 **2026-08-21 · Peyrache ADn, DANDI:000056, sub-Mouse32 ses-140820, 65 units,
 9763 s.** Script: `scripts/m2_peyrache_control.py`; raw output
-`results_m2_peyrache.txt`. Premise verified before interpretation: 57% of
+`results/archived/results_m2_peyrache.txt`. Premise verified before interpretation: 57% of
 units are HD-tuned (median resultant vector length 0.42) — this is the ring.
 
 Split-half containment (reference = one half's top-k subspace, probe = the
@@ -180,7 +180,7 @@ conclusion here rides on z ≈ 13–41, not on the flag.
 **2026-08-21 · Same three Steinmetz sessions; reference = counts inside
 `spontaneous.intervals`, probe = counts inside `trials.intervals`, 20 ms
 bins, pooled non-root good units + VISp where ≥ 40 units.** Script:
-`scripts/m2_containment_steinmetz.py`; raw `results_m2_containment_steinmetz.txt`.
+`scripts/m2_containment_steinmetz.py`; raw `results/archived/results_m2_containment_steinmetz.txt`.
 
 | population (n) | k=5 captured / null / excess | k=20 captured / null / excess | z range |
 |---|---|---|---|
@@ -218,7 +218,7 @@ yet run on this analysis — single-pipeline numbers, rule 5 debt.
 stimspont_M170717_MP033_2017-08-25 (11 591 neurons; 7 104 spont frames as
 reference; probes = 3 168 trial-evoked responses `stim.resp`, and the raw
 9 420 stimulus-period frames).** Script: `scripts/m2_containment_stringer.py`;
-raw `results_m2_containment_stringer.txt`.
+raw `results/archived/results_m2_containment_stringer.txt`.
 
 | probe | k=5 captured / excess | k=20 captured / excess | z |
 |---|---|---|---|
@@ -251,7 +251,7 @@ captured fractions do not.
 **2026-08-21 · Grosmark & Buzsáki hc-11, DANDI:000044, sub-Buddy
 ses-06272013, 68 units.** Reference = Non-REM counts within PRE (5953 s) or
 POST (2012 s) epoch; probe = maze-run counts (2328 s); 100 ms bins. Script:
-`scripts/m2_containment_hc11.py`; raw `results_m2_hc11.txt`.
+`scripts/m2_containment_hc11.py`; raw `results/archived/results_m2_hc11.txt`.
 
 | reference | k=5 captured / excess | k=20 captured / excess | z |
 |---|---|---|---|
@@ -279,7 +279,7 @@ cell-type split yet (pyramidal vs interneuron), REM not analyzed.
 ## 9. Multiverse, first axis: bin width moves magnitudes, not conclusions
 
 **2026-08-21 · Steinmetz task-in-spont at 10/20/50/100 ms.** Raw outputs:
-`results_m2_containment_steinmetz_bin*.txt` (20 ms in the §6 file).
+`results/archived/results_m2_containment_steinmetz_bin*.txt` (20 ms in the §6 file).
 
 Excess rises monotonically with bin width in every population (coarser bins
 weight slow shared fluctuations): e.g. Cori pooled k = 20 excess 0.18 →
@@ -318,7 +318,7 @@ no"; the α narrative was already demoted in §2 and this finishes the job.
 
 **2026-08-21 · Steinmetz sessions Forssmann_2017-11-01 (1769 good units,
 3 probes) and Moniz_2017-05-15 (582 good units).** Raw outputs:
-`results_m1_steinmetz_expansion.txt`, `results_m2_containment_steinmetz_expansion.txt`.
+`results/archived/results_m1_steinmetz_expansion.txt`, `results/archived/results_m2_containment_steinmetz_expansion.txt`.
 
 Spectral: 18 further populations (2 pooled + 16 regions ≥ 40 units, incl.
 new regions APN, LGd, LSr, VISa, VISpm, VPL). At k = 10: **1/18 ≥ 1.05**
@@ -344,7 +344,7 @@ the hippocampal/HD systems. Five mice, same picture.
 
 **2026-08-21 · All containment testbeds re-run with per-unit z-scoring by
 reference-period std (hard, and "soft" with std floored at its median to
-protect near-silent units).** Raw outputs: `results_m2_*zscore*.txt`.
+protect near-silent units).** Raw outputs: `results/archived/results_m2_*zscore*.txt`.
 
 | system | raw excess (§5–§9) | z-scored excess (soft) |
 |---|---|---|
@@ -386,7 +386,7 @@ top-k-subspace formalization that is metric-bound).
 
 **2026-08-22 · Peyrache sub-Mouse32 ses-140820, linear cos/sin decoder,
 100 ms bins.** Script: `scripts/m2_ring_decode.py` + inline diagnostics;
-raw `results_m2_ring_decode.txt`.
+raw `results/archived/results_m2_ring_decode.txt`.
 
 §12 closed by asserting the ring structure is "real, metric-free, decodable
 across halves". Measured: **within-half** HD decoding works (median abs
@@ -449,7 +449,7 @@ the natural follow-up.
 ## 15. hc-11 under all guards: rate hierarchy with a small residue
 
 **2026-08-22 · Maze vs Awake-state rest (states table ∩ PRE/POST epochs),
-same pipeline as §8/§12.** Raw output `results_m2_hc11_awake.txt`.
+same pipeline as §8/§12.** Raw output `results/archived/results_m2_hc11_awake.txt`.
 
 Awake-vs-awake removes the sleep/wake state confound, yet the picture
 matches §12, not §14: raw excess 0.30–0.61, z-scored-soft excess only
@@ -468,8 +468,8 @@ shared-geometry content is an order of magnitude smaller.
 
 **2026-08-22 · Steinmetz Hench_2017-06-15 (1153 good units) and
 Tatum_2017-12-06 (789), 19 further populations (new regions ILA, LD, LP,
-PO, RSP, TT).** Raw outputs: `results_m1_steinmetz_mice67*.txt`,
-`results_m2_containment_steinmetz_mice67*.txt`.
+PO, RSP, TT).** Raw outputs: `results/archived/results_m1_steinmetz_mice67*.txt`,
+`results/archived/results_m2_containment_steinmetz_mice67*.txt`.
 
 Spectral: five marginal excursions at k = 10–20 (1.058–1.087, each failing
 at the neighboring k), none robust-looking; boundary k ≈ 3–5 at seven mice
@@ -482,7 +482,7 @@ Steinmetz sessions are confirmatory-only and deprioritized.
 
 **2026-08-22 · hc-11 sub-Buddy, MazeEpoch split into 1164 s halves, 100 ms
 bins, both directions, raw and soft-z.** Raw output
-`results_m2_hc11_mazehalves.txt`.
+`results/archived/results_m2_hc11_mazehalves.txt`.
 
 | metric | k=2 | k=5 | k=10 |
 |---|---|---|---|
@@ -504,7 +504,7 @@ structure — noted in the paper's discussion.
 **2026-08-22 · `covariance_weighted_frames` added to `metrics/nulls.py`
 (Elsayed et al. 2016-style: random k-frames oriented by the reference
 covariance; battery now 15 tests). Raw output
-`results_m2_covweighted_null.txt`.** Motivated by the red-team finding
+`results/archived/results_m2_covweighted_null.txt`.** Motivated by the red-team finding
 that the uniform rotation null is adopted prior art (Elsayed lineage) and
 that a covariance-weighted variant is the field's stricter baseline.
 
@@ -532,7 +532,7 @@ were riding.
 **2026-08-22 · Same two within-state testbeds, reference/probe now
 interleaved 60 s blocks (odd vs even) instead of contiguous halves, both
 directions, raw + soft-z.** Script: `scripts/m2_interleaved_splits.py`;
-raw `results_m2_interleaved.txt`. Motivation: §14/§17's caveat that
+raw `results/archived/results_m2_interleaved.txt`. Motivation: §14/§17's caveat that
 contiguous halves share slow drifts (arousal, electrode) that
 state-matching cannot separate from shared computation.
 
@@ -554,8 +554,8 @@ from LED speed (4940–5368 s, 8 blocks) — shorter than §14's manual
 
 **2026-08-22 · Peyrache sub-Mouse24 ses-131213 (22 units, 91% HD-tuned,
 median resultant 0.67) and sub-Mouse20 ses-130514 (17 units, 29% tuned).**
-Raw outputs `results_m2_peyrache_M2{0,4}*.txt`,
-`results_m2_interleaved_peyrache_new.txt`.
+Raw outputs `results/archived/results_m2_peyrache_M2{0,4}*.txt`,
+`results/archived/results_m2_interleaved_peyrache_new.txt`.
 
 Soft-z split-half excess: Mouse24 0.17–0.29 (z 3.3–8.0), interleaved
 k = 10: 0.32 (z 16). Mouse20 0.13–0.38, interleaved k = 10: 0.40 (z 12).
@@ -572,7 +572,7 @@ ADn carrying additional slow within-state dynamics.
 
 **2026-08-22 · Grosmark & Buzsáki sub-Gatsby ses-08022013, 80 units;
 same pipelines as §8/§12/§17/§19.** Raw outputs
-`results_m2_hc11_gatsby*.txt`, `results_m2_interleaved_gatsby.txt`.
+`results/archived/results_m2_hc11_gatsby*.txt`, `results/archived/results_m2_interleaved_gatsby.txt`.
 
 - Cross-state (maze in NREM, PRE and POST): raw excess 0.51–0.59 →
   soft-z 0.09–0.12 (z 15–17). The collapse replicates; residue slightly
@@ -590,7 +590,7 @@ running.
 
 **2026-08-22 · Stringer stimspont sessions M170714_MP032 (13 101 neurons)
 and M170604_MP031 (12 060 neurons), same pipelines as §7/§12.** Raw
-outputs `results_m2_containment_stimspont_M170*.txt`.
+outputs `results/archived/results_m2_containment_stimspont_M170*.txt`.
 
 Evoked(resp)-in-spont excess, k = 5–20:
 
@@ -628,7 +628,7 @@ five substantive issues; all are now fixed across the abstract,
    the 0.48 of the first 23 populations; all "0.48–1.55" replaced.
 3. **§4 percentages re-estimated at 500 draws** (was 50):
    per-session 22–68% of draws ≥ 1.05 at n = 43–66, k = 5–10
-   (`results_m2_smalln_check_500.txt`); fig 2 regenerated.
+   (`results/archived/results_m2_smalln_check_500.txt`); fig 2 regenerated.
 4. **Claim-language calibration:** "collapses" → "strongly attenuates"
    (residues reach 0.19); "identifiability" → heuristic boundary-gap
    stability screen (a small gap does not preclude asymptotic

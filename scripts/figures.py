@@ -47,16 +47,16 @@ def parse_gap_tables(path: str) -> list[dict[int, float]]:
 
 def fig1() -> None:
     steinmetz = (
-        parse_gap_tables("results_m1_steinmetz.txt")
-        + parse_gap_tables("results_m1_steinmetz_expansion.txt")
-        + parse_gap_tables("results_m1_steinmetz_mice67.txt")
+        parse_gap_tables("results/archived/results_m1_steinmetz.txt")
+        + parse_gap_tables("results/archived/results_m1_steinmetz_expansion.txt")
+        + parse_gap_tables("results/archived/results_m1_steinmetz_mice67.txt")
     )
     gaps = np.array([[p[k] for k in KS] for p in steinmetz])
     dmfc = np.array([1.20, 1.05, 1.04, 1.02, 1.02])  # RESULTS.md section 1
     stringer = []
     for m in re.finditer(
         r": \d+ neurons.*\n\s+k\s+gap\s+identifiable\?\n((?:\s+\d+\s+[\d.]+\s+\S+\n)+)",
-        open("results_m1_stringer.txt").read(),
+        open("results/archived/results_m1_stringer.txt").read(),
     ):
         t = {int(k): float(g) for k, g in re.findall(r"(\d+)\s+([\d.]+)\s+\S+", m.group(1))}
         stringer.append([t[k] for k in KS])
@@ -116,38 +116,38 @@ def fig3() -> None:
     k = 10 excess, raw vs soft-z. Sources: RESULTS.md sections 12, 14, 15,
     17-22 and the raw files parsed below.
     """
-    ring_i = list(zip(avg_pairs(interleaved_k10("results_m2_interleaved.txt", "raw")[:2]),
-                      avg_pairs(interleaved_k10("results_m2_interleaved.txt", "zsoft")[:2])))
-    ring_new = list(zip(avg_pairs(interleaved_k10("results_m2_interleaved_peyrache_new.txt", "raw")),
-                        avg_pairs(interleaved_k10("results_m2_interleaved_peyrache_new.txt", "zsoft"))))
-    maze_b = list(zip(avg_pairs(interleaved_k10("results_m2_interleaved.txt", "raw")[2:]),
-                      avg_pairs(interleaved_k10("results_m2_interleaved.txt", "zsoft")[2:])))
-    maze_g = list(zip(avg_pairs(interleaved_k10("results_m2_interleaved_gatsby.txt", "raw")),
-                      avg_pairs(interleaved_k10("results_m2_interleaved_gatsby.txt", "zsoft"))))
+    ring_i = list(zip(avg_pairs(interleaved_k10("results/archived/results_m2_interleaved.txt", "raw")[:2]),
+                      avg_pairs(interleaved_k10("results/archived/results_m2_interleaved.txt", "zsoft")[:2])))
+    ring_new = list(zip(avg_pairs(interleaved_k10("results/archived/results_m2_interleaved_peyrache_new.txt", "raw")),
+                        avg_pairs(interleaved_k10("results/archived/results_m2_interleaved_peyrache_new.txt", "zsoft"))))
+    maze_b = list(zip(avg_pairs(interleaved_k10("results/archived/results_m2_interleaved.txt", "raw")[2:]),
+                      avg_pairs(interleaved_k10("results/archived/results_m2_interleaved.txt", "zsoft")[2:])))
+    maze_g = list(zip(avg_pairs(interleaved_k10("results/archived/results_m2_interleaved_gatsby.txt", "raw")),
+                      avg_pairs(interleaved_k10("results/archived/results_m2_interleaved_gatsby.txt", "zsoft"))))
     nrem = [
-        (k10_excess("results_m2_hc11.txt", r"maze in NREM\(PREEpoch\)"),
-         k10_excess("results_m2_hc11_zscore_soft.txt", r"maze in NREM\(PREEpoch\)")),
-        (k10_excess("results_m2_hc11_gatsby.txt", r"maze in NREM\(PREEpoch\)"),
-         k10_excess("results_m2_hc11_gatsby_zsoft.txt", r"maze in NREM\(PREEpoch\)")),
+        (k10_excess("results/archived/results_m2_hc11.txt", r"maze in NREM\(PREEpoch\)"),
+         k10_excess("results/archived/results_m2_hc11_zscore_soft.txt", r"maze in NREM\(PREEpoch\)")),
+        (k10_excess("results/archived/results_m2_hc11_gatsby.txt", r"maze in NREM\(PREEpoch\)"),
+         k10_excess("results/archived/results_m2_hc11_gatsby_zsoft.txt", r"maze in NREM\(PREEpoch\)")),
     ]
     stein = []
     for sess in ("Cori\\S+", "Lederberg\\S+", "Richards\\S+", "Forssmann\\S+", "Moniz\\S+"):
         try:
-            raw = k10_excess("results_m2_containment_steinmetz.txt", sess + " pooled")
+            raw = k10_excess("results/archived/results_m2_containment_steinmetz.txt", sess + " pooled")
         except AttributeError:
-            raw = k10_excess("results_m2_containment_steinmetz_expansion.txt", sess + " pooled")
+            raw = k10_excess("results/archived/results_m2_containment_steinmetz_expansion.txt", sess + " pooled")
         try:
-            soft = k10_excess("results_m2_containment_steinmetz_zscore_soft.txt", sess + " pooled")
+            soft = k10_excess("results/archived/results_m2_containment_steinmetz_zscore_soft.txt", sess + " pooled")
         except AttributeError:
-            soft = k10_excess("results_m2_containment_steinmetz_mice67_zscore.txt", sess + " pooled")
+            soft = k10_excess("results/archived/results_m2_containment_steinmetz_mice67_zscore.txt", sess + " pooled")
         stein.append((raw, soft))
     stringer = [
-        (k10_excess("results_m2_containment_stringer.txt", r"evoked\(resp\) in spont:"),
-         k10_excess("results_m2_containment_stringer_zscore.txt", r"evoked\(resp\) in spont \[zscored")),
-        (k10_excess("results_m2_containment_stimspont_M170714_MP032_2017-08-01.txt", r"evoked\(resp\) in spont:"),
-         k10_excess("results_m2_containment_stimspont_M170714_MP032_2017-08-01_zscore.txt", r"evoked\(resp\) in spont \[zscored")),
-        (k10_excess("results_m2_containment_stimspont_M170604_MP031_2017-06-27.txt", r"evoked\(resp\) in spont:"),
-         k10_excess("results_m2_containment_stimspont_M170604_MP031_2017-06-27_zscore.txt", r"evoked\(resp\) in spont \[zscored")),
+        (k10_excess("results/archived/results_m2_containment_stringer.txt", r"evoked\(resp\) in spont:"),
+         k10_excess("results/archived/results_m2_containment_stringer_zscore.txt", r"evoked\(resp\) in spont \[zscored")),
+        (k10_excess("results/archived/results_m2_containment_stimspont_M170714_MP032_2017-08-01.txt", r"evoked\(resp\) in spont:"),
+         k10_excess("results/archived/results_m2_containment_stimspont_M170714_MP032_2017-08-01_zscore.txt", r"evoked\(resp\) in spont \[zscored")),
+        (k10_excess("results/archived/results_m2_containment_stimspont_M170604_MP031_2017-06-27.txt", r"evoked\(resp\) in spont:"),
+         k10_excess("results/archived/results_m2_containment_stimspont_M170604_MP031_2017-06-27_zscore.txt", r"evoked\(resp\) in spont \[zscored")),
     ]
     rows = [
         ("HD ring, within-wake\n(3 mice, interleaved)", ring_i + ring_new),
@@ -223,15 +223,15 @@ def fig2() -> None:
 def fig4() -> None:
     """Raw capture vs the k/n chance floor, every containment analysis run."""
     files = {
-        "hippocampus / HD": ["results_m2_hc11.txt", "results_m2_hc11_awake.txt",
-                              "results_m2_hc11_gatsby.txt", "results_m2_peyrache.txt",
-                              "results_m2_peyrache_M24.txt", "results_m2_peyrache_M20.txt"],
-        "Steinmetz": ["results_m2_containment_steinmetz.txt",
-                       "results_m2_containment_steinmetz_expansion.txt",
-                       "results_m2_containment_steinmetz_mice67.txt"],
-        "Stringer V1": ["results_m2_containment_stringer.txt",
-                         "results_m2_containment_stimspont_M170714_MP032_2017-08-01.txt",
-                         "results_m2_containment_stimspont_M170604_MP031_2017-06-27.txt"],
+        "hippocampus / HD": ["results/archived/results_m2_hc11.txt", "results/archived/results_m2_hc11_awake.txt",
+                              "results/archived/results_m2_hc11_gatsby.txt", "results/archived/results_m2_peyrache.txt",
+                              "results/archived/results_m2_peyrache_M24.txt", "results/archived/results_m2_peyrache_M20.txt"],
+        "Steinmetz": ["results/archived/results_m2_containment_steinmetz.txt",
+                       "results/archived/results_m2_containment_steinmetz_expansion.txt",
+                       "results/archived/results_m2_containment_steinmetz_mice67.txt"],
+        "Stringer V1": ["results/archived/results_m2_containment_stringer.txt",
+                         "results/archived/results_m2_containment_stimspont_M170714_MP032_2017-08-01.txt",
+                         "results/archived/results_m2_containment_stimspont_M170604_MP031_2017-06-27.txt"],
     }
     colors = {"hippocampus / HD": BLUE, "Steinmetz": ORANGE, "Stringer V1": AQUA}
     fig, ax = plt.subplots(figsize=(3.0, 2.8), dpi=200)

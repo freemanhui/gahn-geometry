@@ -20,6 +20,8 @@ https://dandiarchive.org/dandiset/000044.
 Figshare pages: https://figshare.com/articles/dataset/9598406 and
 https://janelia.figshare.com/articles/dataset/6163622.
 Exact sessions, variants, and corrections are recorded in `RESULTS.md`.
+Original text outputs live in [`results/archived/`](../results/archived/);
+the figure script reads them directly from that directory.
 
 Example download (downloads the dandiset, not just one session):
 
