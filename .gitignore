@@ -4,7 +4,7 @@ __pycache__/
 .venv/
 .ipynb_checkpoints/
 
-# Neural datasets: gitignored, re-obtainable (dandi / figshare; see CLAUDE.md)
+# Neural datasets: gitignored, re-obtainable (see docs/reproduction.md)
 data/
 
 # Outputs
